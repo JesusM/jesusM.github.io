@@ -1,200 +1,292 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <title>Jesús Manzano | Android Engineer</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Portfolio de Jesús Manzano, Android Software Engineer.">
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#5b5ff5">
     <link rel="icon" href="img/favicon.ico" type="image/x-icon">
-    <script src="https://kit.fontawesome.com/3b66ef94d5.js" crossorigin="anonymous"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        body {
-            margin: 0;
-            font-family: 'Open Sans', sans-serif;
-            background: linear-gradient(135deg, #e0e7ff, #f0f4ff);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            padding: 1rem;
+        :root {
+            --accent-1: #5470ff;
+            --accent-2: #8b3df0;
+            --gradient: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            --bg: #f6f7fb;
+            --surface: rgba(255, 255, 255, 0.75);
+            --surface-solid: #ffffff;
+            --text: #14152a;
+            --muted: #5d6180;
+            --border: rgba(20, 21, 42, 0.08);
+            --shadow: 0 20px 50px -20px rgba(40, 40, 120, 0.25);
+            --blob-1: rgba(84, 112, 255, 0.22);
+            --blob-2: rgba(139, 61, 240, 0.18);
         }
-        .card {
-            background: white;
-            padding: 2rem;
-            border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            text-align: center;
-            max-width: 700px;
-            width: 100%;
-        }
-        .card img {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            object-fit: cover;
-            margin-bottom: 1rem;
-        }
-        h1 {
-            margin: 0.5rem 0 0.2rem;
-            font-size: 1.8rem;
-        }
-        h2 {
-            margin: 0;
-            font-size: 1rem;
-            color: #555;
-            font-weight: normal;
-        }
-        .buttons {
-            margin-top: 1.5rem;
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
-        .buttons a {
-            background: #2196f3;
-            color: white;
-            padding: 0.6rem 1rem;
-            border-radius: 8px;
-            text-decoration: none;
-            transition: background 0.3s;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-        .buttons a:hover {
-            background: #1769aa;
-        }
-        .apps, .experience {
-            margin-top: 2rem;
-            text-align: center;
-        }
-        .apps h2, .experience h2 {
-            font-size: 1.4rem;
-            margin-bottom: 1rem;
-            color: #333;
-        }
-        .apps-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 1rem;
-            max-width: 400px;
-            margin: 0 auto;
-        }
-        .app-card {
-            display: block;
-            background: #f8f9fa;
-            padding: 1rem;
-            border-radius: 12px;
-            text-decoration: none;
-            color: inherit;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-        .app-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
-        }
-        .app-card h3 {
-            margin: 0 0 0.5rem;
-            color: #2196f3;
-        }
-        .app-card p {
-            margin: 0;
-            font-size: 0.9rem;
-            color: #555;
-        }
-        .experience ul {
-            list-style: none;
-            padding: 0;
-            text-align: left;
-            max-width: 500px;
-            margin: 0 auto;
-        }
-        .experience li {
-            background: #f8f9fa;
-            margin-bottom: 1rem;
-            padding: 1rem;
-            border-radius: 12px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-        }
-        .experience h3 {
-            margin: 0 0 0.3rem;
-            color: #2196f3;
-        }
-        .experience span {
-            display: block;
-            color: #777;
-            font-size: 0.9rem;
-            margin-bottom: 0.5rem;
-        }
-        @media (min-width: 600px) {
-            .apps-grid {
-                grid-template-columns: 1fr 1fr;
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0c0d18;
+                --surface: rgba(24, 26, 46, 0.7);
+                --surface-solid: #181a2e;
+                --text: #eef0ff;
+                --muted: #a3a8c8;
+                --border: rgba(255, 255, 255, 0.08);
+                --shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.7);
+                --blob-1: rgba(84, 112, 255, 0.25);
+                --blob-2: rgba(139, 61, 240, 0.22);
             }
         }
-        footer {
-            margin-top: 2rem;
-            font-size: 0.85rem;
-            color: #888;
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+        /* Soft gradient blobs behind everything. */
+        body::before, body::after {
+            content: "";
+            position: fixed;
+            z-index: -1;
+            width: 60vmax; height: 60vmax;
+            border-radius: 50%;
+            filter: blur(60px);
+            pointer-events: none;
+        }
+        body::before { top: -25vmax; left: -15vmax; background: radial-gradient(circle, var(--blob-1), transparent 70%); }
+        body::after { bottom: -30vmax; right: -20vmax; background: radial-gradient(circle, var(--blob-2), transparent 70%); }
+
+        main { width: min(860px, 100% - 2.5rem); margin: 0 auto; padding: 4.5rem 0 2rem; }
+
+        /* Hero */
+        .hero { text-align: center; animation: rise 0.6s ease both; }
+        .avatar {
+            width: 136px; height: 136px;
+            margin: 0 auto 1.5rem;
+            padding: 4px;
+            border-radius: 50%;
+            background: var(--gradient);
+            box-shadow: 0 16px 40px -12px rgba(84, 112, 255, 0.6);
+        }
+        .avatar img {
+            width: 100%; height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--bg);
+            display: block;
+        }
+        .hero h1 {
+            margin: 0;
+            font-size: clamp(2.4rem, 6vw, 3.4rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+        }
+        .hero h2 {
+            margin: 0.6rem 0 0;
+            font-size: 1.15rem;
+            font-weight: 500;
+            color: var(--muted);
+        }
+        .hero h2 .accent {
+            background: var(--gradient);
+            -webkit-background-clip: text; background-clip: text;
+            color: transparent;
+            font-weight: 700;
+        }
+        .links { margin-top: 1.75rem; display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap; }
+        .links a {
+            display: inline-flex; align-items: center; gap: 0.55rem;
+            padding: 0.65rem 1.15rem;
+            border-radius: 999px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 600; font-size: 0.95rem;
+            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+        }
+        .links a:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: rgba(84, 112, 255, 0.5); }
+        .links a.primary { background: var(--gradient); color: #fff; border-color: transparent; }
+        .links svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+        /* Sections */
+        section { margin-top: 4.5rem; animation: rise 0.6s ease both; }
+        section:nth-of-type(2) { animation-delay: 0.1s; }
+        section:nth-of-type(3) { animation-delay: 0.2s; }
+        .section-title {
+            display: flex; align-items: center; gap: 0.75rem;
+            margin: 0 0 1.5rem;
+            font-size: 0.8rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.14em;
+            color: var(--muted);
+        }
+        .section-title::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+
+        /* Experience timeline */
+        .timeline { list-style: none; margin: 0; padding: 0; position: relative; }
+        .timeline::before {
+            content: ""; position: absolute;
+            left: 7px; top: 10px; bottom: 10px; width: 2px;
+            background: linear-gradient(var(--accent-1), var(--accent-2), transparent);
+            border-radius: 2px;
+        }
+        .timeline li { position: relative; padding-left: 2.25rem; margin-bottom: 1rem; }
+        .timeline li::before {
+            content: ""; position: absolute;
+            left: 0; top: 1.45rem;
+            width: 16px; height: 16px; border-radius: 50%;
+            background: var(--bg);
+            border: 3px solid var(--accent-1);
+        }
+        .timeline li:first-child::before { background: var(--accent-1); box-shadow: 0 0 0 5px rgba(84, 112, 255, 0.2); }
+        .job {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 1.15rem 1.35rem;
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .job:hover { transform: translateX(4px); box-shadow: var(--shadow); }
+        .job header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+        .job h3 { margin: 0; font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; }
+        .job .date {
+            font-size: 0.78rem; font-weight: 600;
+            padding: 0.2rem 0.65rem; border-radius: 999px;
+            background: rgba(84, 112, 255, 0.12); color: var(--accent-1);
+            white-space: nowrap;
+        }
+        .job p { margin: 0.45rem 0 0; color: var(--muted); font-size: 0.95rem; }
+
+        /* Apps */
+        .apps-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+        .app-card {
+            display: flex; gap: 1rem; align-items: flex-start;
+            padding: 1.25rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            text-decoration: none; color: inherit;
+            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+        }
+        .app-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: rgba(84, 112, 255, 0.45); }
+        .app-icon {
+            position: relative; overflow: hidden; flex-shrink: 0;
+            width: 56px; height: 56px; border-radius: 16px;
+            background: var(--gradient);
+            display: grid; place-items: center; color: #fff;
+            box-shadow: 0 8px 20px -8px rgba(84, 112, 255, 0.7);
+        }
+        .app-icon img { position: absolute; inset: -25%; width: 150%; height: 150%; }
+        .app-icon svg { width: 28px; height: 28px; }
+        .app-card h3 { margin: 0; font-size: 1.05rem; font-weight: 700; display: flex; align-items: center; gap: 0.35rem; }
+        .app-card h3 svg { width: 16px; height: 16px; opacity: 0.5; transition: transform 0.2s, opacity 0.2s; }
+        .app-card:hover h3 svg { transform: translateX(3px); opacity: 1; }
+        .app-card p { margin: 0.3rem 0 0; font-size: 0.9rem; color: var(--muted); }
+
+        footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 3.5rem 0 2.5rem; }
+
+        /* Slide only: content is never invisible, even before the animation runs. */
+        @keyframes rise { from { transform: translateY(12px); } to { transform: none; } }
+        @media (max-width: 640px) {
+            main { padding-top: 3rem; }
+            .apps-grid { grid-template-columns: 1fr; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .hero, section { animation: none; }
+            .links a, .job, .app-card, .app-card h3 svg { transition: none; }
         }
     </style>
 </head>
 <body>
-    <div class="card">
-        <img src="img/photo.jpg" alt="Foto de Jesús Manzano">
+<main>
+    <header class="hero">
+        <div class="avatar"><img src="img/photo-480.jpg" alt="Foto de Jesús Manzano"></div>
         <h1>Jesús Manzano</h1>
-        <h2>Android Software Engineer</h2>
-        <div class="buttons">
-            <a href="https://github.com/JesusM" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
-            <a href="https://linkedin.com/in/tuusuario" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i> LinkedIn</a>
-            <a href="mailto:jesus@example.com"><i class="fas fa-envelope"></i> Email</a>
-        </div>
+        <h2><span class="accent">Android</span> Software Engineer</h2>
+        <nav class="links">
+            <a class="primary" href="https://github.com/JesusM" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                GitHub
+            </a>
+            <a href="https://es.linkedin.com/in/jes%C3%BAs-manzano-camino-65827826" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                LinkedIn
+            </a>
+            <a href="mailto:manzanocaminojesus@gmail.com">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                Email
+            </a>
+        </nav>
+    </header>
 
-        <section class="experience">
-            <h2>Professional experience</h2>
-            <ul>
-                <li>
-                    <h3>Android Staff Engineer - Qonto</h3>
-                    <span>2024 - Today</span>
+    <section class="experience">
+        <h2 class="section-title">Professional experience</h2>
+        <ul class="timeline">
+            <li>
+                <article class="job">
+                    <header><h3>Android Developer - Deblock</h3><span class="date">2025 - Today</span></header>
+                    <p>Building the Android app of a French fintech that brings a euro current account, Visa card, instant SEPA transfers and a self-custody crypto wallet together in one app.</p>
+                </article>
+            </li>
+            <li>
+                <article class="job">
+                    <header><h3>Android Staff Engineer - Qonto</h3><span class="date">2024 - 2025</span></header>
                     <p>Working on one of the best European B2B fintech companies, with a focus on tech leadership.</p>
-                </li>
-                <li>
-                    <h3>Android Senior Software Engineer - Qonto</h3>
-                    <span>2022 - 2024</span>
+                </article>
+            </li>
+            <li>
+                <article class="job">
+                    <header><h3>Android Senior Software Engineer - Qonto</h3><span class="date">2022 - 2024</span></header>
                     <p>Working on one of the best European B2B fintech companies.</p>
-                </li>
-                <li>
-                    <h3>Android Software Engineer - eDreams ODIGEO</h3>
-                    <span>2021 - 2022</span>
+                </article>
+            </li>
+            <li>
+                <article class="job">
+                    <header><h3>Android Software Engineer - eDreams ODIGEO</h3><span class="date">2021 - 2022</span></header>
                     <p>Development of high-performance mobile apps for the travel sector.</p>
-                </li>
-                <li>
-                    <h3>Android Software Engineer - Plex Inc.</h3>
-                    <span>2015 - 2020</span>
+                </article>
+            </li>
+            <li>
+                <article class="job">
+                    <header><h3>Android Software Engineer - Plex Inc.</h3><span class="date">2015 - 2020</span></header>
                     <p>Worked on the Plex Android app, including multimedia features and streaming support across multiple Android-based platforms.</p>
-                </li>
-            </ul>
-        </section>
+                </article>
+            </li>
+        </ul>
+    </section>
 
-        <section class="apps">
-            <h2>My Personal Apps</h2>
-            <div class="apps-grid">
-                <a href="passesreader/" class="app-card">
-                    <h3>Passes Reader</h3>
+    <section class="apps">
+        <h2 class="section-title">My Personal Apps</h2>
+        <div class="apps-grid">
+            <a href="passesreader/" class="app-card">
+                <span class="app-icon"><img src="passesreader/img/icon-bg.png" alt=""><img src="passesreader/img/icon-fg.png" alt=""></span>
+                <span>
+                    <h3>Passes Reader <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></h3>
                     <p>View .pkpass files (Apple Wallet) directly on Android devices.</p>
-                </a>
-                <a href="https://play.google.com/store/apps/details?id=com.jesusm.tmdb.kmp" target="_blank" rel="noopener noreferrer" class="app-card">
-                    <h3>WhatToWatch (TMDb)</h3>
+                </span>
+            </a>
+            <a href="https://play.google.com/store/apps/details?id=com.jesusm.tmdb.kmp" target="_blank" rel="noopener noreferrer" class="app-card">
+                <span class="app-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4h-4z"/></svg></span>
+                <span>
+                    <h3>WhatToWatch (TMDb) <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></h3>
                     <p>Kotlin Multiplatform project helping to explore movies and TV shows using the TMDb API.</p>
-                </a>
-            </div>
-        </section>
+                </span>
+            </a>
+        </div>
+    </section>
 
-        <footer>
-            © 2025 Jesús Manzano
-        </footer>
-    </div>
+    <footer>
+        © 2026 Jesús Manzano
+    </footer>
+</main>
 </body>
 </html>
