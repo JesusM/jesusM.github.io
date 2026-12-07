@@ -2,5 +2,13 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url><loc>https://jesusm.github.io/</loc></url>
     <url><loc>https://jesusm.github.io/passesreader/</loc><lastmod>2026-12-07</lastmod></url>
+    <url><loc>https://jesusm.github.io/passesreader/es/</loc><lastmod>2026-12-07</lastmod></url>
+    <url><loc>https://jesusm.github.io/passesreader/fr/</loc><lastmod>2026-12-07</lastmod></url>
+    <url><loc>https://jesusm.github.io/passesreader/pt/</loc><lastmod>2026-12-07</lastmod></url>
+    <url><loc>https://jesusm.github.io/passesreader/de/</loc><lastmod>2026-12-07</lastmod></url>
+    <url><loc>https://jesusm.github.io/passesreader/it/</loc><lastmod>2026-12-07</lastmod></url>
+    <url><loc>https://jesusm.github.io/passesreader/hi/</loc><lastmod>2026-12-07</lastmod></url>
+    <url><loc>https://jesusm.github.io/passesreader/zh-cn/</loc><lastmod>2026-12-07</lastmod></url>
+    <url><loc>https://jesusm.github.io/passesreader/zh-tw/</loc><lastmod>2026-12-07</lastmod></url>
     <url><loc>https://jesusm.github.io/passbookPrivacyUrl/</loc><lastmod>2026-12-07</lastmod></url>
 </urlset>

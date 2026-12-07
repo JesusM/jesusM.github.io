@@ -210,6 +210,10 @@
         .faq details { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1rem 1.25rem; }
         .faq summary { cursor: pointer; font-family: 'Poppins', sans-serif; font-weight: 600; }
         .faq details p { margin: 0.75rem 0 0; color: var(--muted); }
+/* languages */
+        .languages { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 1rem; margin: 0 0 1rem; padding: 0 1rem; font-size: 0.85rem; }
+        .languages a { color: var(--muted); text-decoration: none; }
+        .languages a:hover, .languages a[aria-current] { color: var(--brand-1); }
         footer { padding: 2.5rem 0 3rem; color: var(--muted); font-size: 0.9rem; }
         footer .container { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
         footer a { text-decoration: none; font-weight: 600; }
@@ -229,6 +233,18 @@
             .feature { transition: none; }
         }
     </style>
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://jesusm.github.io/passesreader/">
+    <link rel="alternate" hreflang="es" href="https://jesusm.github.io/passesreader/es/">
+    <link rel="alternate" hreflang="fr" href="https://jesusm.github.io/passesreader/fr/">
+    <link rel="alternate" hreflang="pt" href="https://jesusm.github.io/passesreader/pt/">
+    <link rel="alternate" hreflang="de" href="https://jesusm.github.io/passesreader/de/">
+    <link rel="alternate" hreflang="it" href="https://jesusm.github.io/passesreader/it/">
+    <link rel="alternate" hreflang="hi" href="https://jesusm.github.io/passesreader/hi/">
+    <link rel="alternate" hreflang="zh-Hans" href="https://jesusm.github.io/passesreader/zh-cn/">
+    <link rel="alternate" hreflang="zh-Hant" href="https://jesusm.github.io/passesreader/zh-tw/">
+    <link rel="alternate" hreflang="x-default" href="https://jesusm.github.io/passesreader/">
+    <!-- /hreflang -->
 </head>
 <body>
 <header class="topbar">
@@ -433,6 +449,19 @@
         </span>
     </div>
 </footer>
+    <!-- languages -->
+    <nav class="languages" aria-label="Languages">
+        <a href="/passesreader/" hreflang="en" lang="en" aria-current="page">English</a>
+        <a href="/passesreader/es/" hreflang="es" lang="es">Español</a>
+        <a href="/passesreader/fr/" hreflang="fr" lang="fr">Français</a>
+        <a href="/passesreader/pt/" hreflang="pt" lang="pt">Português</a>
+        <a href="/passesreader/de/" hreflang="de" lang="de">Deutsch</a>
+        <a href="/passesreader/it/" hreflang="it" lang="it">Italiano</a>
+        <a href="/passesreader/hi/" hreflang="hi" lang="hi">हिन्दी</a>
+        <a href="/passesreader/zh-cn/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
+        <a href="/passesreader/zh-tw/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>
+    </nav>
+    <!-- /languages -->
 <p style="text-align:center;color:var(--muted);font-size:0.75rem;margin:0 0 2rem;padding:0 1rem;">
     Apple Wallet is a trademark of Apple Inc. Google Play is a trademark of Google LLC.
     Passes Reader is not affiliated with Apple.
