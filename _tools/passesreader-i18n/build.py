@@ -28,7 +28,14 @@ LANGUAGES = [
     ("pt", "pt", "pt_BR", "pt_BR", "Português"),
     ("de", "de", "de", "de_DE", "Deutsch"),
     ("it", "it", "it", "it_IT", "Italiano"),
+    ("nl", "nl", "nl", "nl_NL", "Nederlands"),
+    ("pl", "pl", "pl", "pl_PL", "Polski"),
+    ("tr", "tr", "tr", "tr_TR", "Türkçe"),
+    ("id", "id", "id", "id_ID", "Bahasa Indonesia"),
+    ("ru", "ru", "ru", "ru_RU", "Русский"),
     ("hi", "hi", "hi", "hi_IN", "हिन्दी"),
+    ("ja", "ja", "ja", "ja_JP", "日本語"),
+    ("ko", "ko", "ko", "ko_KR", "한국어"),
     ("zh-cn", "zh-Hans", "zh_CN", "zh_CN", "简体中文"),
     ("zh-tw", "zh-Hant", "zh_TW", "zh_TW", "繁體中文"),
 ]
@@ -67,7 +74,7 @@ EN = {
     "f8h": "Archive &amp; backup",
     "f8p": "Used passes move to the archive on their own. Back everything up to a file and restore it on a new phone.",
     "f9h": "Make it yours",
-    "f9p": "Light and dark themes, font choices and the pass's own colours. In English, Spanish, French, Portuguese, German, Italian, Hindi and Chinese.",
+    "f9p": "Light and dark themes, font choices and the pass's own colours. In English, Spanish, French, Portuguese, German, Italian, Dutch, Polish, Turkish, Russian, Indonesian, Hindi, Japanese, Korean and Chinese.",
     "screens_h2": "Built for the moment you need it",
     "screens_p": "Clean, fast and designed for Android.",
     "s1alt": "Home screen with pinned passes, search and each pass in its own colours",
@@ -187,7 +194,7 @@ def translate(text, tr, folder, lang, hl, locale):
     swap(f'<link rel="canonical" href="{BASE_URL}">', f'<link rel="canonical" href="{url}">')
     swap(f'<meta property="og:url" content="{BASE_URL}">', f'<meta property="og:url" content="{url}">\n    <meta property="og:locale" content="{locale}">')
     swap(f'"url": "{BASE_URL}"', f'"url": "{url}"')
-    swap('"inLanguage": ["en", "es", "fr", "pt", "de", "it", "hi", "zh"]', f'"inLanguage": "{lang}"')
+    swap('"inLanguage": ["en", "es", "fr", "pt", "de", "it", "nl", "pl", "tr", "ru", "id", "hi", "ja", "ko", "zh"]', f'"inLanguage": "{lang}"')
     swap('src="img/', 'src="../img/')
     swap('href="img/', 'href="../img/')
     swap(f'href="{PLAY}&amp;referrer=', f'href="{PLAY}&amp;hl={hl}&amp;referrer=')
