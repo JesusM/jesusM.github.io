@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Passes Reader · Abre pases .pkpass de Wallet en Android</title>
+    <meta name="description" content="Abre archivos .pkpass en Android. Passes Reader guarda tarjetas de embarque, entradas, cupones y tarjetas de fidelidad en un solo lugar, con recordatorios, widget y estado en directo. Gratis en Google Play.">
+    <link rel="canonical" href="https://jesusm.github.io/passesreader/es/">
+    <meta name="theme-color" content="#5470ff">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Passes Reader">
+    <meta property="og:url" content="https://jesusm.github.io/passesreader/es/">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="Passes Reader · Tus pases de Wallet, en Android">
+    <meta property="og:description" content="Abre archivos .pkpass en Android: tarjetas de embarque, entradas, cupones y tarjetas de fidelidad en un solo lugar. Gratis en Google Play.">
+    <meta property="og:image" content="https://jesusm.github.io/passesreader/img/home.jpg">
+    <meta property="og:image:alt" content="Passes Reader mostrando una lista de pases">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="google-play-app" content="app-id=com.jesusm.passesreader">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "MobileApplication",
+        "name": "Passes Reader",
+        "alternateName": "Passes Reader – pkpass wallet",
+        "description": "Abre pases de Apple Wallet (.pkpass) en Android: tarjetas de embarque, entradas, cupones y tarjetas de fidelidad, con recordatorios, widget en la pantalla de inicio y estado en directo.",
+        "operatingSystem": "Android",
+        "applicationCategory": "UtilitiesApplication",
+        "url": "https://jesusm.github.io/passesreader/es/",
+        "installUrl": "https://play.google.com/store/apps/details?id=com.jesusm.passesreader",
+        "image": "https://jesusm.github.io/passesreader/img/home.jpg",
+        "screenshot": [
+            "https://jesusm.github.io/passesreader/img/home.jpg",
+            "https://jesusm.github.io/passesreader/img/detail.jpg",
+            "https://jesusm.github.io/passesreader/img/concert.jpg"
+        ],
+        "inLanguage": "es",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+        "author": { "@type": "Person", "name": "Jesús Manzano", "url": "https://jesusm.github.io/" },
+        "privacyPolicy": "https://jesusm.github.io/passbookPrivacyUrl/"
+    }
+    </script>
+    <link rel="icon" type="image/png" href="../img/icon-bg.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-1: #5470ff;
+            --brand-2: #6e3be0;
+            --gradient: linear-gradient(135deg, var(--brand-1), var(--brand-2));
+            --bg: #f5f6fb;
+            --surface: #ffffff;
+            --text: #16172b;
+            --muted: #5b5f7a;
+            --border: rgba(22, 23, 43, 0.08);
+            --shadow: 0 12px 40px rgba(40, 40, 120, 0.12);
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0f1020;
+                --surface: #1a1b31;
+                --text: #eef0ff;
+                --muted: #a7abc9;
+                --border: rgba(255, 255, 255, 0.08);
+                --shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+            }
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            font-family: 'Open Sans', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        h1, h2, h3 { font-family: 'Poppins', system-ui, sans-serif; line-height: 1.2; margin: 0; }
+        a { color: inherit; }
+        .container { width: min(1100px, 100% - 2.5rem); margin: 0 auto; }
+
+        /* App icon: the two adaptive-icon layers stacked, cropped like a launcher icon. */
+        .app-icon {
+            position: relative;
+            overflow: hidden;
+            border-radius: 28%;
+            box-shadow: 0 10px 30px rgba(84, 112, 255, 0.35);
+            flex-shrink: 0;
+        }
+        .app-icon img {
+            position: absolute;
+            inset: -25%;
+            width: 150%;
+            height: 150%;
+        }
+
+        /* Top bar */
+        .topbar { padding: 1.25rem 0; }
+        .topbar .container { display: flex; align-items: center; justify-content: space-between; }
+        .brand { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; font-family: 'Poppins', sans-serif; font-weight: 600; }
+        .brand .app-icon { width: 40px; height: 40px; box-shadow: none; }
+        .topbar nav a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: 0.95rem; }
+        .topbar nav a:hover { color: var(--brand-1); }
+
+        /* Hero */
+        .hero { position: relative; overflow: hidden; padding: 3rem 0 4rem; }
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: -40% -10% auto auto;
+            width: 70vw; height: 70vw; max-width: 900px; max-height: 900px;
+            background: radial-gradient(circle, rgba(110, 59, 224, 0.18), transparent 65%);
+            pointer-events: none;
+        }
+        .hero .container { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3rem; align-items: center; }
+        .eyebrow {
+            display: inline-flex; align-items: center; gap: 0.4rem;
+            padding: 0.35rem 0.8rem; border-radius: 999px;
+            background: rgba(84, 112, 255, 0.12); color: var(--brand-1);
+            font-weight: 600; font-size: 0.85rem; margin-bottom: 1.25rem;
+        }
+        .hero h1 { font-size: clamp(2.3rem, 5vw, 3.6rem); font-weight: 700; margin-bottom: 1.25rem; }
+        .hero h1 span { background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .hero p.lead { font-size: 1.15rem; color: var(--muted); margin: 0 0 2rem; max-width: 34rem; }
+        .cta { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
+        .play-button {
+            display: inline-flex; align-items: center; gap: 0.75rem;
+            padding: 0.7rem 1.3rem 0.7rem 1rem; border-radius: 14px;
+            background: #111; color: #fff; text-decoration: none;
+            box-shadow: 0 8px 24px rgba(17, 17, 17, 0.25);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .play-button:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(17, 17, 17, 0.3); }
+        .play-button svg { width: 28px; height: 28px; flex-shrink: 0; }
+        .play-button span { display: flex; flex-direction: column; line-height: 1.15; text-align: left; }
+        .play-button small { font-size: 0.7rem; letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.8; }
+        .play-button strong { font-family: 'Poppins', sans-serif; font-size: 1.15rem; font-weight: 600; }
+        .cta .secondary { color: var(--muted); font-weight: 600; text-decoration: none; }
+        .cta .secondary:hover { color: var(--brand-1); }
+        .hero-art { position: relative; display: flex; justify-content: center; }
+        .hero-art .phone {
+            width: min(300px, 80%);
+            border: 10px solid #111;
+            border-radius: 36px;
+            background: #111;
+            box-shadow: var(--shadow);
+            transform: rotate(3deg);
+        }
+        .hero-art .app-icon {
+            position: absolute; width: 96px; height: 96px;
+            left: 4%; bottom: 10%;
+            transform: rotate(-8deg);
+        }
+
+        /* Sections */
+        section { padding: 4rem 0; }
+        .section-title { text-align: center; margin-bottom: 2.5rem; }
+        .section-title h2 { font-size: clamp(1.7rem, 3.5vw, 2.3rem); margin-bottom: 0.6rem; }
+        .section-title p { color: var(--muted); margin: 0; }
+
+        .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+        .feature {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 1.6rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .feature:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+        .feature .icon {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 48px; height: 48px; border-radius: 14px;
+            background: var(--gradient); color: #fff;
+            margin-bottom: 1rem;
+        }
+        .feature .icon svg { width: 26px; height: 26px; }
+        .feature h3 { font-size: 1.1rem; margin-bottom: 0.4rem; }
+        .feature p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+        .screens { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; }
+        .screens { gap: 1.5rem; }
+        .screens figure { margin: 0; width: min(240px, 100%); text-align: center; }
+        .screens img {
+            width: 100%;
+            border: 8px solid #111; border-radius: 30px; background: #111;
+            box-shadow: var(--shadow);
+        }
+        .screens figcaption { margin-top: 0.75rem; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+
+        .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; counter-reset: step; }
+        .step { position: relative; padding: 1.6rem 1.6rem 1.6rem 4.6rem; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; }
+        .step::before {
+            counter-increment: step; content: counter(step);
+            position: absolute; left: 1.4rem; top: 1.5rem;
+            width: 2.2rem; height: 2.2rem; border-radius: 50%;
+            display: grid; place-items: center;
+            background: var(--gradient); color: #fff; font-family: 'Poppins', sans-serif; font-weight: 600;
+        }
+        .step h3 { font-size: 1.05rem; margin-bottom: 0.3rem; }
+        .step p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+        .banner {
+            background: var(--gradient); color: #fff; border-radius: 28px;
+            padding: 3rem 2rem; text-align: center; box-shadow: var(--shadow);
+        }
+        .banner h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); margin-bottom: 0.6rem; }
+        .banner p { margin: 0 0 1.5rem; opacity: 0.9; }
+        .banner .play-button { background: #fff; color: #16172b; }
+
+        .faq { max-width: 760px; margin: 0 auto; display: grid; gap: 0.75rem; }
+        .faq details { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1rem 1.25rem; }
+        .faq summary { cursor: pointer; font-family: 'Poppins', sans-serif; font-weight: 600; }
+        .faq details p { margin: 0.75rem 0 0; color: var(--muted); }
+/* languages */
+        .languages { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 1rem; margin: 0 0 1rem; padding: 0 1rem; font-size: 0.85rem; }
+        .languages a { color: var(--muted); text-decoration: none; }
+        .languages a:hover, .languages a[aria-current] { color: var(--brand-1); }
+        footer { padding: 2.5rem 0 3rem; color: var(--muted); font-size: 0.9rem; }
+        footer .container { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+        footer a { text-decoration: none; font-weight: 600; }
+        footer a:hover { color: var(--brand-1); }
+        footer .links { display: flex; gap: 1.25rem; }
+
+        @media (max-width: 860px) {
+            .hero { padding-top: 1.5rem; }
+            .hero .container { grid-template-columns: 1fr; text-align: center; }
+            .hero p.lead { margin-left: auto; margin-right: auto; }
+            .cta { justify-content: center; }
+            .features, .steps { grid-template-columns: 1fr; }
+            .hero-art .phone { transform: none; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .feature { transition: none; }
+        }
+    </style>
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://jesusm.github.io/passesreader/">
+    <link rel="alternate" hreflang="es" href="https://jesusm.github.io/passesreader/es/">
+    <link rel="alternate" hreflang="fr" href="https://jesusm.github.io/passesreader/fr/">
+    <link rel="alternate" hreflang="pt" href="https://jesusm.github.io/passesreader/pt/">
+    <link rel="alternate" hreflang="de" href="https://jesusm.github.io/passesreader/de/">
+    <link rel="alternate" hreflang="it" href="https://jesusm.github.io/passesreader/it/">
+    <link rel="alternate" hreflang="hi" href="https://jesusm.github.io/passesreader/hi/">
+    <link rel="alternate" hreflang="zh-Hans" href="https://jesusm.github.io/passesreader/zh-cn/">
+    <link rel="alternate" hreflang="zh-Hant" href="https://jesusm.github.io/passesreader/zh-tw/">
+    <link rel="alternate" hreflang="x-default" href="https://jesusm.github.io/passesreader/">
+    <!-- /hreflang -->
+</head>
+<body>
+<header class="topbar">
+    <div class="container">
+        <a class="brand" href="./">
+            <span class="app-icon"><img src="../img/icon-bg.png" alt=""><img src="../img/icon-fg.png" alt=""></span>
+            Passes Reader
+        </a>
+        <nav><a href="/">por Jesús Manzano</a></nav>
+    </div>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="container">
+            <div>
+                <span class="eyebrow">Gratis en Android</span>
+                <h1>Tus pases de Wallet, <span>en Android.</span></h1>
+                <p class="lead">
+                    ¿Tienes una tarjeta de embarque, una entrada de concierto o una tarjeta de fidelidad en un archivo <strong>.pkpass</strong>?
+                    Passes Reader abre pases de Apple Wallet en Android, los guarda todos en un solo lugar
+                    y te avisa antes de que los necesites.
+                </p>
+                <div class="cta">
+                    <a class="play-button" href="https://play.google.com/store/apps/details?id=com.jesusm.passesreader&amp;hl=es&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dlanding-es%26utm_campaign%3Dhero" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3.5v17a1 1 0 0 0 1.5.86l14.2-8.5a1 1 0 0 0 0-1.72L5.5 2.64A1 1 0 0 0 4 3.5z"/></svg>
+                        <span><small>Disponible en</small><strong>Google Play</strong></span>
+                    </a>
+                    <a class="secondary" href="#features">Descubre lo que hace &darr;</a>
+                </div>
+            </div>
+            <div class="hero-art">
+                <img class="phone" src="../img/home.jpg" alt="Passes Reader mostrando una lista de pases">
+                <span class="app-icon"><img src="../img/icon-bg.png" alt=""><img src="../img/icon-fg.png" alt=""></span>
+            </div>
+        </div>
+    </section>
+
+    <section id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Todo lo que necesitan tus pases</h2>
+                <p>Tarjetas de embarque, billetes de tren, entradas, cupones y tarjetas de tienda y de fidelidad.</p>
+            </div>
+            <div class="features">
+                <article class="feature">
+                    <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg></span>
+                    <h3>Abre archivos .pkpass</h3>
+                    <p>Abre pases desde tu correo, tus descargas o el gestor de archivos, o compártelos con la app. Un paquete .pkpasses añade todos sus pases de una vez.</p>
+                </article>
+                <article class="feature">
+                    <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 11h8V3H3v8zm2-6h4v4H5V5zM3 21h8v-8H3v8zm2-6h4v4H5v-4zM13 3v8h8V3h-8zm6 6h-4V5h4v4zM19 19h2v2h-2zM13 13h2v2h-2zM15 15h2v2h-2zM13 17h2v2h-2zM15 19h2v2h-2zM17 17h2v2h-2zM17 13h2v2h-2zM19 15h2v2h-2z"/></svg></span>
+                    <h3>Escanea para añadir</h3>
+                    <p>Escanea un código QR para descargar un pase, saca el código de barras de una foto o de una entrada en PDF, o escribe su número.</p>
+                </article>
+                <article class="feature">
+                    <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg></span>
+                    <h3>Tarjetas de tienda y de fidelidad</h3>
+                    <p>¿Tu tarjeta no tiene pase? Añádela tú: elige la marca, su código de barras y una foto de la tarjeta.</p>
+                </article>
+                <article class="feature">
+                    <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg></span>
+                    <h3>Recordatorios y estado en directo</h3>
+                    <p>Un recordatorio antes de tu vuelo, tren o evento, con el código de barras en la propia notificación, también en tu reloj. Ese día, una notificación en directo cuenta el tiempo hasta la salida.</p>
+                </article>
+                <article class="feature">
+                    <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M13 13v8h8v-8h-8zM3 21h8v-8H3v8zM3 3v8h8V3H3zm13.66-1.31L11 7.34 16.66 13l5.66-5.66-5.66-5.65z"/></svg></span>
+                    <h3>Widget y acceso rápido</h3>
+                    <p>Mira tus pases en la pantalla de inicio o abre el código del siguiente desde los Ajustes rápidos con un solo toque.</p>
+                </article>
+                <article class="feature">
+                    <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69zM12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6zm0-10c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4z"/></svg></span>
+                    <h3>Listo para escanear</h3>
+                    <p>Toca el código de barras para verlo a pantalla completa, con el brillo al máximo y la pantalla encendida hasta que pases.</p>
+                </article>
+                <article class="feature">
+                    <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M16 9V4h1c.55 0 1-.45 1-1s-.45-1-1-1H7c-.55 0-1 .45-1 1s.45 1 1 1h1v5c0 1.66-1.34 3-3 3v2h5.97v7l1 1 1-1v-7H19v-2c-1.66 0-3-1.34-3-3z"/></svg></span>
+                    <h3>Fija, ordena y busca</h3>
+                    <p>Deja arriba la tarjeta de embarque de hoy, ordena por fecha o nombre y encuentra cualquier pase en segundos.</p>
+                </article>
+                <article class="feature">
+                    <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M20.54 5.23l-1.39-1.68C18.88 3.21 18.47 3 18 3H6c-.47 0-.88.21-1.16.55L3.46 5.23C3.17 5.57 3 6.02 3 6.5V19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6.5c0-.48-.17-.93-.46-1.27zM12 17.5L6.5 12H10v-2h4v2h3.5L12 17.5zM5.12 5l.81-1h12l.94 1H5.12z"/></svg></span>
+                    <h3>Archivo y copia de seguridad</h3>
+                    <p>Los pases usados pasan solos al archivo. Haz una copia de todo en un archivo y restáurala en un móvil nuevo.</p>
+                </article>
+                <article class="feature">
+                    <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.49 2 2 6.49 2 12s4.49 10 10 10a2.5 2.5 0 0 0 2.5-2.5c0-.61-.23-1.2-.64-1.67a.528.528 0 0 1-.13-.33c0-.28.22-.5.5-.5H16c3.31 0 6-2.69 6-6 0-4.96-4.49-9-10-9zm5.5 11c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm-3-4c-.83 0-1.5-.67-1.5-1.5S13.67 6 14.5 6s1.5.67 1.5 1.5S15.33 9 14.5 9zM5 11.5c0-.83.67-1.5 1.5-1.5S8 10.67 8 11.5 7.33 13 6.5 13 5 12.33 5 11.5zm6-4c0 .83-.67 1.5-1.5 1.5S8 8.33 8 7.5 8.67 6 9.5 6s1.5.67 1.5 1.5z"/></svg></span>
+                    <h3>A tu manera</h3>
+                    <p>Temas claro y oscuro, varias fuentes y los colores de cada pase. En español, inglés, francés, portugués, alemán, italiano, hindi y chino.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="section-title">
+                <h2>Pensada para cuando la necesitas</h2>
+                <p>Limpia, rápida y diseñada para Android.</p>
+            </div>
+            <div class="screens">
+                <figure>
+                    <img src="../img/home.jpg" alt="Pantalla de inicio con pases fijados, búsqueda y cada pase con sus colores" loading="lazy">
+                    <figcaption>Todos tus pases</figcaption>
+                </figure>
+                <figure>
+                    <img src="../img/detail.jpg" alt="Una tarjeta de embarque abierta, con su ruta, su asiento y un código QR que puede cambiar a otros formatos de código de barras" loading="lazy">
+                    <figcaption>Tarjetas de embarque</figcaption>
+                </figure>
+                <figure>
+                    <img src="../img/concert.jpg" alt="Una entrada de concierto con su recinto, asiento y código de barras, y botones para añadirla al calendario y compartirla" loading="lazy">
+                    <figcaption>Entradas</figcaption>
+                </figure>
+                <figure>
+                    <img src="../img/dark.jpg" alt="La lista de pases con el tema oscuro" loading="lazy">
+                    <figcaption>Tema oscuro</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="section-title">
+                <h2>Cómo funciona</h2>
+            </div>
+            <div class="steps">
+                <div class="step">
+                    <h3>Descarga la app</h3>
+                    <p>Instala Passes Reader gratis desde Google Play.</p>
+                </div>
+                <div class="step">
+                    <h3>Añade tus pases</h3>
+                    <p>Abre o comparte un archivo .pkpass, escanea un código QR o añade tú mismo una tarjeta de tienda.</p>
+                </div>
+                <div class="step">
+                    <h3>Enséñalo y pasa</h3>
+                    <p>Recibe un recordatorio, abre el pase en la puerta de embarque, en el acceso o en caja, y listo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq">
+        <div class="container">
+            <div class="section-title">
+                <h2>Preguntas frecuentes</h2>
+            </div>
+            <div class="faq">
+                <details>
+                    <summary>¿Cómo abro un archivo .pkpass en Android?</summary>
+                    <p>Instala Passes Reader y toca el archivo .pkpass adjunto en tu correo o el archivo en tus descargas, o compártelo con la app. El pase se añade a tu lista y se muestra con su código de barras, listo para escanear.</p>
+                </details>
+                <details>
+                    <summary>¿Puedo usar pases de Apple Wallet sin un iPhone?</summary>
+                    <p>Sí. Aerolíneas, compañías de tren, vendedores de entradas y tiendas suelen enviar los pases de Wallet como archivos .pkpass. Passes Reader los abre en cualquier móvil Android, con el mismo código de barras, colores y datos que en un iPhone.</p>
+                </details>
+                <details>
+                    <summary>¿Y si solo tengo un código QR o una entrada en PDF?</summary>
+                    <p>Escanea un código QR que enlace a un pase para descargarlo, o saca el código de barras de una foto o de una entrada en PDF. También puedes añadir una tarjeta de tienda o de fidelidad escribiendo su número.</p>
+                </details>
+                <details>
+                    <summary>¿Se actualizan mis pases si cambia el vuelo o la puerta?</summary>
+                    <p>Si el pase admite actualizaciones, Passes Reader descarga la nueva versión en segundo plano y te dice qué ha cambiado, como una nueva puerta u hora de salida.</p>
+                </details>
+                <details>
+                    <summary>¿Funciona sin conexión?</summary>
+                    <p>Sí. Tus pases se guardan en tu móvil, así que el código de barras se abre aunque no tengas cobertura en la puerta de embarque o en el acceso.</p>
+                </details>
+                <details>
+                    <summary>¿Cómo paso mis pases a un móvil nuevo?</summary>
+                    <p>Haz una copia de seguridad de tus pases en un archivo desde Ajustes, cópialo al móvil nuevo y restáurala allí.</p>
+                </details>
+                <details>
+                    <summary>¿Es gratis?</summary>
+                    <p>Sí, Passes Reader es gratis en Google Play y muestra anuncios. Consulta la <a href="/passbookPrivacyUrl/">política de privacidad</a>.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+    <section>
+        <div class="container">
+            <div class="banner">
+                <h2>Deja de enviarte por correo capturas de tus entradas</h2>
+                <p>Todos tus pases en un solo lugar, en el móvil que ya tienes.</p>
+                <a class="play-button" href="https://play.google.com/store/apps/details?id=com.jesusm.passesreader&amp;hl=es&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dlanding-es%26utm_campaign%3Dbanner" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3.5v17a1 1 0 0 0 1.5.86l14.2-8.5a1 1 0 0 0 0-1.72L5.5 2.64A1 1 0 0 0 4 3.5z"/></svg>
+                    <span><small>Disponible en</small><strong>Google Play</strong></span>
+                </a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <span>© 2026 Jesús Manzano</span>
+        <span class="links">
+            <a href="/">Portafolio</a>
+            <a href="https://play.google.com/store/apps/details?id=com.jesusm.passesreader&amp;hl=es&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dlanding-es%26utm_campaign%3Dfooter" target="_blank" rel="noopener noreferrer">Google Play</a>
+            <a href="/passbookPrivacyUrl/">Política de privacidad</a>
+        </span>
+    </div>
+</footer>
+    <!-- languages -->
+    <nav class="languages" aria-label="Idiomas">
+        <a href="/passesreader/" hreflang="en" lang="en">English</a>
+        <a href="/passesreader/es/" hreflang="es" lang="es" aria-current="page">Español</a>
+        <a href="/passesreader/fr/" hreflang="fr" lang="fr">Français</a>
+        <a href="/passesreader/pt/" hreflang="pt" lang="pt">Português</a>
+        <a href="/passesreader/de/" hreflang="de" lang="de">Deutsch</a>
+        <a href="/passesreader/it/" hreflang="it" lang="it">Italiano</a>
+        <a href="/passesreader/hi/" hreflang="hi" lang="hi">हिन्दी</a>
+        <a href="/passesreader/zh-cn/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
+        <a href="/passesreader/zh-tw/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>
+    </nav>
+    <!-- /languages -->
+<p style="text-align:center;color:var(--muted);font-size:0.75rem;margin:0 0 2rem;padding:0 1rem;">
+    Apple Wallet es una marca comercial de Apple Inc. Google Play es una marca comercial de Google LLC.
+    Passes Reader no está afiliada a Apple.
+</p>
+</body>
+</html>
