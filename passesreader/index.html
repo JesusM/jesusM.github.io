@@ -3,12 +3,42 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Passes Reader · Your Wallet passes on Android</title>
-    <meta name="description" content="Passes Reader opens Apple Wallet passes (.pkpass) on Android: boarding passes, event tickets, coupons and loyalty cards, all in one place.">
+    <title>Passes Reader · Open .pkpass Wallet passes on Android</title>
+    <meta name="description" content="Open .pkpass files on Android. Passes Reader keeps boarding passes, event tickets, coupons and loyalty cards in one place, with reminders, a widget and live status. Free on Google Play.">
+    <link rel="canonical" href="https://jesusm.github.io/passesreader/">
     <meta name="theme-color" content="#5470ff">
-    <meta property="og:title" content="Passes Reader">
-    <meta property="og:description" content="Open Apple Wallet passes (.pkpass) on Android.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Passes Reader">
+    <meta property="og:url" content="https://jesusm.github.io/passesreader/">
+    <meta property="og:title" content="Passes Reader · Your Wallet passes on Android">
+    <meta property="og:description" content="Open .pkpass files on Android: boarding passes, tickets, coupons and loyalty cards in one place. Free on Google Play.">
     <meta property="og:image" content="https://jesusm.github.io/passesreader/img/home.jpg">
+    <meta property="og:image:alt" content="Passes Reader showing a list of passes">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="google-play-app" content="app-id=com.jesusm.passesreader">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "MobileApplication",
+        "name": "Passes Reader",
+        "alternateName": "Passes Reader – pkpass wallet",
+        "description": "Open Apple Wallet passes (.pkpass) on Android: boarding passes, event tickets, coupons and loyalty cards, with reminders, a home screen widget and live status.",
+        "operatingSystem": "Android",
+        "applicationCategory": "UtilitiesApplication",
+        "url": "https://jesusm.github.io/passesreader/",
+        "installUrl": "https://play.google.com/store/apps/details?id=com.jesusm.passesreader",
+        "image": "https://jesusm.github.io/passesreader/img/home.jpg",
+        "screenshot": [
+            "https://jesusm.github.io/passesreader/img/home.jpg",
+            "https://jesusm.github.io/passesreader/img/detail.jpg",
+            "https://jesusm.github.io/passesreader/img/concert.jpg"
+        ],
+        "inLanguage": ["en", "es", "fr", "pt", "de", "it", "hi", "zh"],
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+        "author": { "@type": "Person", "name": "Jesús Manzano", "url": "https://jesusm.github.io/" },
+        "privacyPolicy": "https://jesusm.github.io/passbookPrivacyUrl/"
+    }
+    </script>
     <link rel="icon" type="image/png" href="img/icon-bg.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -176,6 +206,10 @@
         .banner p { margin: 0 0 1.5rem; opacity: 0.9; }
         .banner .play-button { background: #fff; color: #16172b; }
 
+        .faq { max-width: 760px; margin: 0 auto; display: grid; gap: 0.75rem; }
+        .faq details { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1rem 1.25rem; }
+        .faq summary { cursor: pointer; font-family: 'Poppins', sans-serif; font-weight: 600; }
+        .faq details p { margin: 0.75rem 0 0; color: var(--muted); }
         footer { padding: 2.5rem 0 3rem; color: var(--muted); font-size: 0.9rem; }
         footer .container { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
         footer a { text-decoration: none; font-weight: 600; }
@@ -219,7 +253,7 @@
                     and reminds you before you need them.
                 </p>
                 <div class="cta">
-                    <a class="play-button" href="https://play.google.com/store/apps/details?id=com.jesusm.passesreader" target="_blank" rel="noopener noreferrer">
+                    <a class="play-button" href="https://play.google.com/store/apps/details?id=com.jesusm.passesreader&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dlanding%26utm_campaign%3Dhero" target="_blank" rel="noopener noreferrer">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3.5v17a1 1 0 0 0 1.5.86l14.2-8.5a1 1 0 0 0 0-1.72L5.5 2.64A1 1 0 0 0 4 3.5z"/></svg>
                         <span><small>Get it on</small><strong>Google Play</strong></span>
                     </a>
@@ -283,7 +317,7 @@
                 <article class="feature">
                     <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.49 2 2 6.49 2 12s4.49 10 10 10a2.5 2.5 0 0 0 2.5-2.5c0-.61-.23-1.2-.64-1.67a.528.528 0 0 1-.13-.33c0-.28.22-.5.5-.5H16c3.31 0 6-2.69 6-6 0-4.96-4.49-9-10-9zm5.5 11c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm-3-4c-.83 0-1.5-.67-1.5-1.5S13.67 6 14.5 6s1.5.67 1.5 1.5S15.33 9 14.5 9zM5 11.5c0-.83.67-1.5 1.5-1.5S8 10.67 8 11.5 7.33 13 6.5 13 5 12.33 5 11.5zm6-4c0 .83-.67 1.5-1.5 1.5S8 8.33 8 7.5 8.67 6 9.5 6s1.5.67 1.5 1.5z"/></svg></span>
                     <h3>Make it yours</h3>
-                    <p>Light and dark themes, font choices and the pass's own colours. In English, Spanish, French, Portuguese, Hindi and Chinese.</p>
+                    <p>Light and dark themes, font choices and the pass's own colours. In English, Spanish, French, Portuguese, German, Italian, Hindi and Chinese.</p>
                 </article>
             </div>
         </div>
@@ -338,12 +372,49 @@
         </div>
     </section>
 
+    <section id="faq">
+        <div class="container">
+            <div class="section-title">
+                <h2>Questions</h2>
+            </div>
+            <div class="faq">
+                <details>
+                    <summary>How do I open a .pkpass file on Android?</summary>
+                    <p>Install Passes Reader, then tap the .pkpass attachment in your email or the file in your downloads, or share it to the app. The pass is added to your list and shown with its barcode, ready to scan.</p>
+                </details>
+                <details>
+                    <summary>Can I use Apple Wallet passes without an iPhone?</summary>
+                    <p>Yes. Airlines, train companies, ticket sellers and shops often send Wallet passes as .pkpass files. Passes Reader opens them on any Android phone, with the same barcode, colours and details as on an iPhone.</p>
+                </details>
+                <details>
+                    <summary>What if I only have a QR code or a PDF ticket?</summary>
+                    <p>Scan a QR code that links to a pass to download it, or pick the barcode out of a photo or PDF ticket. You can also add a store or loyalty card by typing its number.</p>
+                </details>
+                <details>
+                    <summary>Do my passes update when a flight or gate changes?</summary>
+                    <p>If the pass supports updates, Passes Reader fetches the new version in the background and tells you what changed, like a new gate or departure time.</p>
+                </details>
+                <details>
+                    <summary>Does it work offline?</summary>
+                    <p>Yes. Your passes are stored on your phone, so the barcode opens even without signal at the gate or the door.</p>
+                </details>
+                <details>
+                    <summary>How do I move my passes to a new phone?</summary>
+                    <p>Back up your passes to a file from Settings, copy it to the new phone and restore it there.</p>
+                </details>
+                <details>
+                    <summary>Is it free?</summary>
+                    <p>Yes, Passes Reader is free on Google Play and shows ads. Read the <a href="/passbookPrivacyUrl/">privacy policy</a>.</p>
+                </details>
+            </div>
+        </div>
+    </section>
     <section>
         <div class="container">
             <div class="banner">
                 <h2>Stop emailing yourself screenshots of tickets</h2>
                 <p>Keep every pass in one place, on the phone you already have.</p>
-                <a class="play-button" href="https://play.google.com/store/apps/details?id=com.jesusm.passesreader" target="_blank" rel="noopener noreferrer">
+                <a class="play-button" href="https://play.google.com/store/apps/details?id=com.jesusm.passesreader&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dlanding%26utm_campaign%3Dbanner" target="_blank" rel="noopener noreferrer">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3.5v17a1 1 0 0 0 1.5.86l14.2-8.5a1 1 0 0 0 0-1.72L5.5 2.64A1 1 0 0 0 4 3.5z"/></svg>
                     <span><small>Get it on</small><strong>Google Play</strong></span>
                 </a>
@@ -357,7 +428,8 @@
         <span>© 2026 Jesús Manzano</span>
         <span class="links">
             <a href="/">Portfolio</a>
-            <a href="https://play.google.com/store/apps/details?id=com.jesusm.passesreader" target="_blank" rel="noopener noreferrer">Google Play</a>
+            <a href="https://play.google.com/store/apps/details?id=com.jesusm.passesreader&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dlanding%26utm_campaign%3Dfooter" target="_blank" rel="noopener noreferrer">Google Play</a>
+            <a href="/passbookPrivacyUrl/">Privacy policy</a>
         </span>
     </div>
 </footer>
