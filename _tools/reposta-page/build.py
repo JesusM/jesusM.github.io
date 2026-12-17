@@ -87,7 +87,7 @@ CSS = """
         .cta .secondary { color: var(--muted); font-weight: 700; text-decoration: none; }
         .cta .secondary:hover { color: var(--accent); }
         .hero-art { position: relative; display: flex; justify-content: center; }
-        .phone { width: min(300px, 80%); border: 10px solid #1c1917; border-radius: 36px; background: #1c1917; box-shadow: var(--shadow); transform: rotate(3deg); }
+        .phone { width: min(300px, 80%); height: auto; border: 10px solid #1c1917; border-radius: 36px; background: #1c1917; box-shadow: var(--shadow); transform: rotate(3deg); }
         .hero-art .app-icon { position: absolute; width: 96px; height: 96px; left: 4%; bottom: 10%; transform: rotate(-8deg); }
 
         section { padding: 4rem 0; }
@@ -105,7 +105,7 @@ CSS = """
 
         .screens { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
         .screens figure { margin: 0; width: min(230px, 100%); text-align: center; }
-        .screens img { width: 100%; border: 8px solid #1c1917; border-radius: 30px; background: #1c1917; box-shadow: var(--shadow); }
+        .screens img { width: 100%; height: auto; border: 8px solid #1c1917; border-radius: 30px; background: #1c1917; box-shadow: var(--shadow); }
         .screens figcaption { margin-top: 0.75rem; color: var(--muted); font-size: 0.95rem; font-weight: 700; }
 
         .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; counter-reset: step; }
@@ -174,7 +174,7 @@ def page(lang, t, path, alt_path, alt_lang, alt_name, prefix):
                 </article>''' for f in t["features"])
     screens = "\n".join(
         f'''                <figure>
-                    <img src="{prefix}img/{s["img"]}.jpg" alt="{esc(s["alt"])}" width="720" height="1357" loading="lazy">
+                    <img src="{prefix}img/{s["img"]}.jpg" alt="{esc(s["alt"])}" width="720" height="1422" loading="lazy">
                     <figcaption>{s["caption"]}</figcaption>
                 </figure>''' for s in t["screens"])
     steps = "\n".join(
@@ -259,7 +259,7 @@ def page(lang, t, path, alt_path, alt_lang, alt_name, prefix):
                 </div>
             </div>
             <div class="hero-art">
-                <img class="phone" src="{prefix}img/map.jpg" alt="{esc(t["screens"][0]["alt"])}" width="720" height="1357">
+                <img class="phone" src="{prefix}img/map.jpg" alt="{esc(t["screens"][0]["alt"])}" width="720" height="1422">
                 <span class="app-icon"><img src="{prefix}img/icon.png" alt=""></span>
             </div>
         </div>
