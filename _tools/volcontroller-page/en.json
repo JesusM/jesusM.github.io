@@ -1,0 +1,56 @@
+{
+  "title": "VolController · Your Volvo on your phone, your watch and your home screen",
+  "store_title": "VolController for Volvo cars",
+  "description": "VolController shows your Volvo's status at a glance and lets you lock it, warm it up or start it from your phone, your watch or a widget. Trip journal, alerts, scheduled starts and nearby fuel prices. Coming soon to Android.",
+  "og_locale": "en_GB",
+  "og_title": "VolController · Your car, one tap away",
+  "by": "by Jesús Manzano",
+  "eyebrow": "Coming soon · Android",
+  "h1": "Your car, <span>one tap away.</span>",
+  "lead": "VolController puts your Volvo on your phone: see if it's <strong>locked, charged and where you left it</strong>, warm it up before you leave, and keep a journal of every drive. On your home screen and your watch too.",
+  "play_small": "Get it on",
+  "soon_small": "Coming soon to",
+  "see_more": "See what it does",
+  "features_title": "Everything about your car, in one place",
+  "features_sub": "Built on the official connected car service you already use with your Volvo ID.",
+  "features": [
+    {"icon": "car", "title": "Your car at a glance", "text": "Locks, doors and windows, fuel or battery, range and where it's parked, with the street address and the weather there. Car health shows warnings and when the next service is due."},
+    {"icon": "lock", "title": "Remote control", "text": "Lock, unlock, start the climate, flash the lights, honk, or start the engine for a few minutes. Your fingerprint is asked before anything that opens the car."},
+    {"icon": "chat", "title": "Ask your car", "text": "Type or say what you want, like \"warm up the car at 7:30\" or \"is it locked?\". It understands plain English and Spanish, right on your phone."},
+    {"icon": "clock", "title": "Scheduled starts", "text": "Have the car warm and ready every weekday at 7:30, or locked every night. Your phone runs the schedule, even when the app is closed."},
+    {"icon": "route", "title": "Trip journal", "text": "Your drives recorded on their own, day by day, with the route on a map. Tag them as work or personal, add notes, and export them to a spreadsheet."},
+    {"icon": "bell", "title": "Alerts", "text": "A notification if the car is left unlocked or a window is open, with a Lock button right in it. Plug-in cars also tell you when charging stops or the battery runs low."},
+    {"icon": "bolt", "title": "Charging", "text": "For plug-in and electric cars: charge level, time to full, and a history of every charge with its energy and cost."},
+    {"icon": "pump", "title": "Fuel nearby", "text": "The cheapest fuel around your parked car on a map, with official prices in Spain and France and directions in one tap."},
+    {"icon": "widgets", "title": "Widgets, shortcuts and watch", "text": "Home screen widgets, app icon shortcuts and a Wear OS tile to check the car or lock it without opening the app. In English, Spanish, German, French and Swedish."}
+  ],
+  "screens_title": "Calm, clear and quick",
+  "screens_sub": "A clean light and dark design that gets out of your way.",
+  "screens": [
+    {"img": "car-light", "caption": "Your car", "alt": "The car screen: battery at 72 % and charging, the car parked on a map with the weather, quick actions and car health"},
+    {"img": "trips", "caption": "Trip journal", "alt": "The trips journal grouped by day, each trip with its start and end address, distance and a work or personal tag"},
+    {"img": "schedules", "caption": "Scheduled starts", "alt": "Scheduled engine starts at set times on weekdays and Saturdays, with the last runs below"},
+    {"img": "fuel", "caption": "Fuel nearby", "alt": "Map of petrol stations within 5 km of the car with their prices and the cheapest one highlighted"},
+    {"img": "car-dark", "caption": "Dark theme", "alt": "The car screen in the dark theme"}
+  ],
+  "steps_title": "How it works",
+  "steps": [
+    {"title": "Sign in with your Volvo ID", "text": "The sign-in happens on Volvo's own page. VolController never sees your password."},
+    {"title": "Pick your car", "text": "The app shows what your car supports and only offers the actions it can do."},
+    {"title": "Drive on", "text": "Check it, lock it or warm it up from the app, a widget or your watch."}
+  ],
+  "faq_title": "Questions",
+  "faq": [
+    {"q": "When will it be out?", "a": "VolController is in testing now. It will come to Google Play first, after a closed test. Check back here for the link."},
+    {"q": "Which cars does it work with?", "a": "Volvo cars with connected services that you can already reach with your Volvo ID. What you can do depends on the car: for example, engine start and charging only show when your car supports them."},
+    {"q": "Is it an official Volvo app?", "a": "No. VolController is an independent app made by one developer. It uses Volvo Cars' public developer APIs, and it isn't made, endorsed or supported by Volvo Car Corporation."},
+    {"q": "What happens to my data?", "a": "Your trips, routes and charging history stay on your phone, encrypted. There are no ads and no analytics, and nothing is sent to the developer. Read the <a href=\"https://jesusm.github.io/volvo-oauth-redirect/terms/#privacy\">privacy policy</a>."},
+    {"q": "What about iPhone?", "a": "The app is built for both, but Android comes first. iPhone may follow later."}
+  ],
+  "banner_title": "Coming soon",
+  "banner_text": "VolController is in testing. It will be on Google Play soon.",
+  "portfolio": "Portfolio",
+  "privacy": "Privacy policy",
+  "languages": "Languages",
+  "legal": "Volvo is a trademark of Volvo Car Corporation. VolController is an independent app and is not affiliated with, endorsed or sponsored by Volvo Car Corporation. Map data © OpenStreetMap contributors. Google Play and Wear OS are trademarks of Google LLC."
+}
