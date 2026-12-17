@@ -1,0 +1,56 @@
+{
+  "title": "VolController · Tu Volvo en el móvil, el reloj y la pantalla de inicio",
+  "store_title": "VolController para coches Volvo",
+  "description": "VolController te enseña el estado de tu Volvo de un vistazo y te deja cerrarlo, climatizarlo o arrancarlo desde el móvil, el reloj o un widget. Diario de viajes, avisos, arranques programados y precios de combustible cerca. Muy pronto en Android.",
+  "og_locale": "es_ES",
+  "og_title": "VolController · Tu coche, a un toque",
+  "by": "por Jesús Manzano",
+  "eyebrow": "Muy pronto · Android",
+  "h1": "Tu coche, <span>a un toque.</span>",
+  "lead": "VolController lleva tu Volvo al móvil: mira si está <strong>cerrado, cargado y dónde lo dejaste</strong>, climatízalo antes de salir y guarda un diario de cada viaje. También en la pantalla de inicio y en el reloj.",
+  "play_small": "Disponible en",
+  "soon_small": "Muy pronto en",
+  "see_more": "Mira lo que hace",
+  "features_title": "Todo sobre tu coche, en un solo sitio",
+  "features_sub": "Funciona con el servicio oficial de coche conectado que ya usas con tu Volvo ID.",
+  "features": [
+    {"icon": "car", "title": "Tu coche de un vistazo", "text": "Cierre, puertas y ventanillas, combustible o batería, autonomía y dónde está aparcado, con la calle y el tiempo que hace allí. El estado del coche muestra avisos y cuándo toca la próxima revisión."},
+    {"icon": "lock", "title": "Control a distancia", "text": "Cierra, abre, enciende el climatizador, haz luces, toca el claxon o arranca el motor unos minutos. Antes de abrir el coche te pide la huella."},
+    {"icon": "chat", "title": "Pregúntale al coche", "text": "Escribe o di lo que quieres, como «climatiza el coche a las 7:30» o «¿está cerrado?». Entiende español e inglés, en el propio móvil."},
+    {"icon": "clock", "title": "Arranques programados", "text": "El coche caliente y listo cada día laborable a las 7:30, o cerrado cada noche. El móvil se encarga, aunque la app esté cerrada."},
+    {"icon": "route", "title": "Diario de viajes", "text": "Tus viajes se guardan solos, día a día, con la ruta en el mapa. Márcalos como trabajo o personal, añade notas y expórtalos a una hoja de cálculo."},
+    {"icon": "bell", "title": "Avisos", "text": "Una notificación si el coche se queda abierto o con una ventanilla bajada, con un botón para cerrarlo ahí mismo. Los enchufables avisan también si la carga se para o la batería baja."},
+    {"icon": "bolt", "title": "Carga", "text": "Para híbridos enchufables y eléctricos: nivel de carga, tiempo hasta llenar y el historial de cada carga con su energía y su coste."},
+    {"icon": "pump", "title": "Combustible cerca", "text": "El combustible más barato alrededor de tu coche aparcado, en un mapa, con precios oficiales en España y Francia y cómo llegar con un toque."},
+    {"icon": "widgets", "title": "Widgets, accesos y reloj", "text": "Widgets, accesos directos en el icono y una tarjeta de Wear OS para mirar el coche o cerrarlo sin abrir la app. En español, inglés, alemán, francés y sueco."}
+  ],
+  "screens_title": "Tranquila, clara y rápida",
+  "screens_sub": "Un diseño limpio, claro y oscuro, que no estorba.",
+  "screens": [
+    {"img": "car-light", "caption": "Tu coche", "alt": "La pantalla del coche: batería al 72 % y cargando, el coche aparcado en el mapa con el tiempo, acciones rápidas y estado del coche"},
+    {"img": "trips", "caption": "Diario de viajes", "alt": "El diario de viajes agrupado por días, cada viaje con su dirección de salida y llegada, la distancia y una etiqueta de trabajo o personal"},
+    {"img": "schedules", "caption": "Arranques programados", "alt": "Arranques del motor programados a distintas horas los laborables y los sábados, con las últimas ejecuciones debajo"},
+    {"img": "fuel", "caption": "Combustible cerca", "alt": "Mapa de gasolineras a menos de 5 km del coche con sus precios y la más barata destacada"},
+    {"img": "car-dark", "caption": "Tema oscuro", "alt": "La pantalla del coche con el tema oscuro"}
+  ],
+  "steps_title": "Cómo funciona",
+  "steps": [
+    {"title": "Entra con tu Volvo ID", "text": "El inicio de sesión se hace en la propia página de Volvo. VolController nunca ve tu contraseña."},
+    {"title": "Elige tu coche", "text": "La app ve lo que admite tu coche y solo te ofrece lo que puede hacer."},
+    {"title": "Y a conducir", "text": "Míralo, ciérralo o climatízalo desde la app, un widget o el reloj."}
+  ],
+  "faq_title": "Preguntas",
+  "faq": [
+    {"q": "¿Cuándo sale?", "a": "VolController está en pruebas. Llegará primero a Google Play, después de una prueba cerrada. Vuelve por aquí para ver el enlace."},
+    {"q": "¿Con qué coches funciona?", "a": "Con coches Volvo con servicios conectados a los que ya llegas con tu Volvo ID. Lo que puedes hacer depende del coche: por ejemplo, el arranque del motor y la carga solo aparecen si tu coche los admite."},
+    {"q": "¿Es una app oficial de Volvo?", "a": "No. VolController es una app independiente hecha por un desarrollador. Usa las APIs públicas para desarrolladores de Volvo Cars, y Volvo Car Corporation no la ha hecho, ni la respalda ni le da soporte."},
+    {"q": "¿Qué pasa con mis datos?", "a": "Tus viajes, rutas e historial de carga se quedan en tu móvil, cifrados. No hay anuncios ni analíticas, y no se envía nada al desarrollador. Lee la <a href=\"https://jesusm.github.io/volvo-oauth-redirect/terms/#privacy\">política de privacidad</a>."},
+    {"q": "¿Y para iPhone?", "a": "La app está hecha para los dos, pero primero llega Android. iPhone podría venir más adelante."}
+  ],
+  "banner_title": "Muy pronto",
+  "banner_text": "VolController está en pruebas. Pronto estará en Google Play.",
+  "portfolio": "Portfolio",
+  "privacy": "Política de privacidad",
+  "languages": "Idiomas",
+  "legal": "Volvo es una marca de Volvo Car Corporation. VolController es una app independiente y no está afiliada, respaldada ni patrocinada por Volvo Car Corporation. Datos del mapa © colaboradores de OpenStreetMap. Google Play y Wear OS son marcas de Google LLC."
+}
