@@ -1,0 +1,56 @@
+{
+  "title": "Reposta · Gasolineras baratas cerca de ti, con precios oficiales",
+  "store_title": "Reposta: Gasolineras baratas",
+  "description": "Encuentra la gasolinera más barata cerca de ti con los precios oficiales del Ministerio, de todas las gasolineras de España. Mapa de precios, mejor opción, favoritas y avisos de bajada de precio. Gratis para Android.",
+  "og_locale": "es_ES",
+  "og_title": "Reposta · La gasolinera más barata, sin buscar",
+  "by": "por Jesús Manzano",
+  "eyebrow": "Gratis para Android · Toda España",
+  "h1": "La gasolinera más barata, <span>sin buscar.</span>",
+  "lead": "Abre Reposta y verás en el mapa el precio de tu combustible en cada gasolinera, con los <strong>precios oficiales</strong> que cada estación comunica al Ministerio y la mejor opción ya elegida para ti.",
+  "play_small": "Disponible en",
+  "soon_small": "Muy pronto en",
+  "see_more": "Mira lo que hace",
+  "features_title": "Todo lo que necesitas para repostar barato",
+  "features_sub": "Gasolina, diésel, GLP y GNC en todas las gasolineras de España.",
+  "features": [
+    {"icon": "map", "title": "Mapa de precios", "text": "Cada gasolinera con su precio en el marcador: en verde las más baratas de la zona y en rojo las más caras. Mueve el mapa o busca cualquier ciudad o dirección."},
+    {"icon": "star", "title": "La mejor opción", "text": "Reposta pesa el precio y lo que te desvías para llegar, te propone la mejor gasolinera y te dice cuánto ahorras frente a la media de la zona."},
+    {"icon": "list", "title": "Lista por precio o distancia", "text": "Todas las gasolineras de la zona en una lista, de la más barata a la más cara o de la más cercana a la más lejana."},
+    {"icon": "pump", "title": "Tu combustible", "text": "Gasolina 95 y 98, diésel, diésel premium, GLP (autogás), GNC y el resto de combustibles que publica el Ministerio. Lo eliges una vez y la app lo recuerda."},
+    {"icon": "filter", "title": "Filtros útiles", "text": "Solo las abiertas ahora, las abiertas 24 horas o las de tu marca: Repsol, Moeve, BP, Shell, Galp, Plenoil, Ballenoil y las low cost."},
+    {"icon": "bell", "title": "Avisos de precio", "text": "Pulsa Avísame en una gasolinera y te llega una notificación cuando baje su precio, o cuando llegue al precio que tú elijas."},
+    {"icon": "check", "title": "Precios oficiales", "text": "Datos del Geoportal de Gasolineras del Ministerio para la Transición Ecológica. Cada precio dice cuándo se actualizó."},
+    {"icon": "nav", "title": "Favoritas y cómo llegar", "text": "Guarda tus gasolineras de siempre con su precio de hoy y llega en un toque con Google Maps, Apple Maps o Waze."},
+    {"icon": "offline", "title": "Sin cuentas, con poca cobertura", "text": "Sin registro. Tu ubicación no sale del móvil y los últimos precios se guardan para cuando no hay señal. Tema claro y oscuro."}
+  ],
+  "screens_title": "Pensada para mirarla en un semáforo",
+  "screens_sub": "Clara, rápida y con el precio siempre a la vista.",
+  "screens": [
+    {"img": "map", "caption": "Mapa de precios", "alt": "Mapa de Getafe con el precio de la gasolina 95 en cada gasolinera y la mejor opción, 16 céntimos por debajo de la media de la zona"},
+    {"img": "list", "caption": "Más baratas cerca", "alt": "Lista de gasolineras cercanas ordenadas por precio"},
+    {"img": "detail", "caption": "Ficha de la gasolinera", "alt": "Ficha de una gasolinera con todos sus precios, horario y dirección"},
+    {"img": "favorites", "caption": "Tus favoritas", "alt": "Gasolineras favoritas con su precio de hoy"}
+  ],
+  "steps_title": "Cómo funciona",
+  "steps": [
+    {"title": "Instala Reposta", "text": "Gratis en Google Play, sin registro ni cuentas."},
+    {"title": "Elige tu combustible", "text": "Gasolina, diésel, GLP o GNC. La app se acuerda para la próxima vez."},
+    {"title": "Ve a la más barata", "text": "Mira la mejor opción cerca de ti y llega en un toque con tu app de mapas."}
+  ],
+  "faq_title": "Preguntas",
+  "faq": [
+    {"q": "¿De dónde salen los precios?", "a": "Del Geoportal de Gasolineras del Ministerio para la Transición Ecológica y el Reto Demográfico. Todas las gasolineras de España están obligadas a comunicar ahí sus precios."},
+    {"q": "¿El precio está siempre al día?", "a": "Cada precio dice cuándo se actualizó. Si una gasolinera tarda en comunicar un cambio, el precio publicado puede no estar al día. Si no coincide en el surtidor, avísanos desde la ficha de la gasolinera."},
+    {"q": "¿Cómo elige la mejor opción?", "a": "No es solo la más barata: Reposta tiene en cuenta lo que te desvías para llegar, para que no hagas kilómetros de más por un céntimo."},
+    {"q": "¿Funciona fuera de España?", "a": "No. Reposta usa los datos oficiales del Ministerio, que cubren todas las gasolineras de España, islas incluidas."},
+    {"q": "¿Qué hace con mi ubicación?", "a": "Solo se usa en tu móvil para ordenar las gasolineras cercanas y calcular distancias. Reposta no la envía a ningún servidor."},
+    {"q": "¿Es gratis?", "a": "Sí, Reposta es gratis y muestra anuncios. Lee la <a href=\"/reposta/privacy/\">política de privacidad</a>."}
+  ],
+  "banner_title": "Deja de pagar de más en el surtidor",
+  "banner_text": "La gasolinera más barata cerca de ti, en un vistazo.",
+  "portfolio": "Portfolio",
+  "privacy": "Política de privacidad",
+  "languages": "Idiomas",
+  "legal": "Precios: Ministerio para la Transición Ecológica y el Reto Demográfico. Reposta no está afiliada al Ministerio ni a ninguna marca de gasolineras. Google Play es una marca de Google LLC."
+}

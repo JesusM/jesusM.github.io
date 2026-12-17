@@ -1,0 +1,56 @@
+{
+  "title": "Reposta · Cheap petrol stations near you in Spain, with official prices",
+  "store_title": "Reposta: Cheap Fuel Near Me",
+  "description": "Find the cheapest petrol station near you in Spain with the official prices every station reports to the Ministry. Price map, best pick, favourites and price drop alerts. Free on Android.",
+  "og_locale": "en_GB",
+  "og_title": "Reposta · The cheapest fuel near you, without searching",
+  "by": "by Jesús Manzano",
+  "eyebrow": "Free on Android · All of Spain",
+  "h1": "The cheapest fuel near you, <span>without searching.</span>",
+  "lead": "Open Reposta and the map shows your fuel's price at every petrol station in Spain, using the <strong>official prices</strong> each station reports to the Ministry, with the best option already picked for you.",
+  "play_small": "Get it on",
+  "soon_small": "Coming soon to",
+  "see_more": "See what it does",
+  "features_title": "Everything you need to fill up for less",
+  "features_sub": "Petrol, diesel, LPG and CNG at every petrol station in Spain.",
+  "features": [
+    {"icon": "map", "title": "Price map", "text": "Every station with its price on the pin: green for the cheapest in the area, red for the dearest. Move the map or search any city or address."},
+    {"icon": "star", "title": "The best pick", "text": "Reposta weighs price against the detour to get there, suggests the best station and tells you how much you save against the area average."},
+    {"icon": "list", "title": "Sorted by price or distance", "text": "Every station in the area in one list, cheapest first or nearest first."},
+    {"icon": "pump", "title": "Your fuel", "text": "Gasolina 95 and 98, diesel, premium diesel, LPG (autogas), CNG and every other fuel the Ministry publishes. Pick it once and the app remembers."},
+    {"icon": "filter", "title": "Handy filters", "text": "Only stations open now, open 24 hours, or your brand: Repsol, Moeve, BP, Shell, Galp, Plenoil, Ballenoil and low-cost stations."},
+    {"icon": "bell", "title": "Price alerts", "text": "Tap Alert me on a station and get a notification when its price drops, or when it reaches the price you choose."},
+    {"icon": "check", "title": "Official prices", "text": "Data from the Ministry for the Ecological Transition's Geoportal de Gasolineras. Every price says when it was last updated."},
+    {"icon": "nav", "title": "Favourites and directions", "text": "Keep your usual stations with today's price, and get there in one tap with Google Maps, Apple Maps or Waze."},
+    {"icon": "offline", "title": "No accounts, weak signal fine", "text": "No sign-up. Your location never leaves your phone, and the latest prices are kept for when there's no signal. Light and dark themes."}
+  ],
+  "screens_title": "Made to read at a glance",
+  "screens_sub": "Clear, fast, and the price always in view. The app is in Spanish and English.",
+  "screens": [
+    {"img": "map", "caption": "Price map", "alt": "Map of Getafe with the Gasolina 95 price at each station and the best pick, 16 cents below the area average"},
+    {"img": "list", "caption": "Cheapest nearby", "alt": "List of nearby stations sorted by price"},
+    {"img": "detail", "caption": "Station page", "alt": "A station's page with all its prices, opening hours and address"},
+    {"img": "favorites", "caption": "Your favourites", "alt": "Favourite stations with today's price"}
+  ],
+  "steps_title": "How it works",
+  "steps": [
+    {"title": "Get Reposta", "text": "Free on Google Play, with no sign-up and no accounts."},
+    {"title": "Pick your fuel", "text": "Petrol, diesel, LPG or CNG. The app remembers it for next time."},
+    {"title": "Go to the cheapest", "text": "See the best option near you and get there in one tap with your maps app."}
+  ],
+  "faq_title": "Questions",
+  "faq": [
+    {"q": "Where do the prices come from?", "a": "From the Geoportal de Gasolineras of Spain's Ministry for the Ecological Transition and the Demographic Challenge. Every station in Spain must report its prices there."},
+    {"q": "Are prices always up to date?", "a": "Every price says when it was last updated. If a station is late reporting a change, the published price may be out of date. If it doesn't match at the pump, tell us from the station's page."},
+    {"q": "How does it choose the best option?", "a": "It isn't just the cheapest: Reposta takes the detour into account, so you don't drive extra kilometres to save a cent."},
+    {"q": "Does it work outside Spain?", "a": "No. Reposta uses the Ministry's official data, which covers every petrol station in Spain, islands included."},
+    {"q": "What does it do with my location?", "a": "It's only used on your phone to sort nearby stations and work out distances. Reposta never sends it to a server."},
+    {"q": "Is it free?", "a": "Yes, Reposta is free and shows ads. Read the <a href=\"/reposta/privacy/#en\">privacy policy</a>."}
+  ],
+  "banner_title": "Stop overpaying at the pump",
+  "banner_text": "The cheapest petrol station near you, at a glance.",
+  "portfolio": "Portfolio",
+  "privacy": "Privacy policy",
+  "languages": "Languages",
+  "legal": "Prices: Spain's Ministry for the Ecological Transition and the Demographic Challenge. Reposta is not affiliated with the Ministry or with any fuel brand. Google Play is a trademark of Google LLC."
+}
