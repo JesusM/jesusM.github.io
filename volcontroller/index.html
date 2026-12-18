@@ -125,7 +125,7 @@
         .cta .secondary { color: var(--muted); font-weight: 700; text-decoration: none; }
         .cta .secondary:hover { color: var(--accent); }
         .hero-art { position: relative; display: flex; justify-content: center; }
-        .phone { width: min(300px, 80%); height: auto; border: 10px solid #141414; border-radius: 36px; background: #141414; box-shadow: var(--shadow); transform: rotate(3deg); }
+        .phone { width: min(300px, 80%); transform: rotate(3deg); }
         .hero-art .app-icon { position: absolute; width: 96px; height: 96px; left: 4%; bottom: 10%; transform: rotate(-8deg); }
 
         section { padding: 4rem 0; }
@@ -143,7 +143,29 @@
 
         .screens { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
         .screens figure { margin: 0; width: min(196px, 100%); text-align: center; }
-        .screens img { width: 100%; height: auto; border: 8px solid #141414; border-radius: 30px; background: #141414; box-shadow: var(--shadow); }
+        /* Phone frame around screenshots: bezel, punch-hole camera and side keys (as on the Passes Reader page) */
+        .device {
+            position: relative; display: block; padding: 3.5%;
+            border-radius: 13% / 7%;
+            background: linear-gradient(145deg, #3a3b45, #101014 45%, #24252c);
+            box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.14), inset 0 0 0 3px #08080a, var(--shadow);
+        }
+        .device img {
+            display: block; width: 100%; height: auto; border-radius: 9.5% / 5.2%;
+            /* status bar strip in the screenshot's own top colour, where the camera sits */
+            padding-top: 8%; background: var(--bar, #f7f7f5);
+        }
+        .device::after {
+            content: ""; position: absolute; top: 3.1%; left: 50%;
+            width: 4.2%; aspect-ratio: 1; transform: translateX(-50%);
+            border-radius: 50%; background: #0b0b0e; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.08);
+        }
+        .device::before {
+            content: ""; position: absolute; right: -1.2%; top: 20%;
+            width: 1.4%; height: 22%; border-radius: 0 3px 3px 0;
+            /* power key, gap, volume rocker */
+            background: linear-gradient(#2a2b32 0 30%, transparent 30% 42%, #2a2b32 42% 100%);
+        }
         .screens figcaption { margin-top: 0.75rem; color: var(--muted); font-size: 0.95rem; font-weight: 700; }
 
         .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; counter-reset: step; }
@@ -215,7 +237,7 @@
                 </div>
             </div>
             <div class="hero-art">
-                <img class="phone" src="img/car-light.jpg" alt="The car screen: battery at 72 % and charging, the car parked on a map with the weather, quick actions and car health" width="720" height="1559">
+                <span class="device phone"><img src="img/car-light.jpg" style="--bar: #f7f7f5" alt="The car screen: battery at 72 % and charging, the car parked on a map with the weather, quick actions and car health" width="720" height="1559"></span>
                 <span class="app-icon"><img src="img/icon.png" alt=""></span>
             </div>
         </div>
@@ -285,23 +307,23 @@
             </div>
             <div class="screens">
                 <figure>
-                    <img src="img/car-light.jpg" alt="The car screen: battery at 72 % and charging, the car parked on a map with the weather, quick actions and car health" width="720" height="1559" loading="lazy">
+                    <span class="device"><img src="img/car-light.jpg" style="--bar: #f7f7f5" alt="The car screen: battery at 72 % and charging, the car parked on a map with the weather, quick actions and car health" width="720" height="1559" loading="lazy"></span>
                     <figcaption>Your car</figcaption>
                 </figure>
                 <figure>
-                    <img src="img/trips.jpg" alt="The trips journal grouped by day, each trip with its start and end address, distance and a work or personal tag" width="720" height="1559" loading="lazy">
+                    <span class="device"><img src="img/trips.jpg" style="--bar: #f7f7f5" alt="The trips journal grouped by day, each trip with its start and end address, distance and a work or personal tag" width="720" height="1559" loading="lazy"></span>
                     <figcaption>Trip journal</figcaption>
                 </figure>
                 <figure>
-                    <img src="img/schedules.jpg" alt="Scheduled engine starts at set times on weekdays and Saturdays, with the last runs below" width="720" height="1559" loading="lazy">
+                    <span class="device"><img src="img/schedules.jpg" style="--bar: #f7f7f5" alt="Scheduled engine starts at set times on weekdays and Saturdays, with the last runs below" width="720" height="1559" loading="lazy"></span>
                     <figcaption>Scheduled starts</figcaption>
                 </figure>
                 <figure>
-                    <img src="img/fuel.jpg" alt="Map of petrol stations within 5 km of the car with their prices and the cheapest one highlighted" width="720" height="1559" loading="lazy">
+                    <span class="device"><img src="img/fuel.jpg" style="--bar: #ffffff" alt="Map of petrol stations within 5 km of the car with their prices and the cheapest one highlighted" width="720" height="1559" loading="lazy"></span>
                     <figcaption>Fuel nearby</figcaption>
                 </figure>
                 <figure>
-                    <img src="img/car-dark.jpg" alt="The car screen in the dark theme" width="720" height="1559" loading="lazy">
+                    <span class="device"><img src="img/car-dark.jpg" style="--bar: #121212" alt="The car screen in the dark theme" width="720" height="1559" loading="lazy"></span>
                     <figcaption>Dark theme</figcaption>
                 </figure>
             </div>

@@ -25,6 +25,8 @@ ICONS = {
     "pump": "M19.77 7.23l.01-.01-3.72-3.72L15 4.56l2.11 2.11c-.94.36-1.61 1.26-1.61 2.33 0 1.38 1.12 2.5 2.5 2.5.36 0 .69-.08 1-.21v7.21c0 .55-.45 1-1 1s-1-.45-1-1V14c0-1.1-.9-2-2-2h-1V5c0-1.1-.9-2-2-2H6c-1.1 0-2 .9-2 2v16h10v-7.5h1.5v5c0 1.38 1.12 2.5 2.5 2.5s2.5-1.12 2.5-2.5V9c0-.69-.28-1.32-.73-1.77zM12 10H6V5h6v5zm6 0c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1z",
     "widgets": "M13 13v8h8v-8h-8zM3 21h8v-8H3v8zM3 3v8h8V3H3zm13.66-1.31L11 7.34 16.66 13l5.66-5.66-5.66-5.65z",
 }
+# Top colour of each screenshot: fills the status bar strip above it in the phone frame.
+BAR = {"car-light": "#f7f7f5", "car-dark": "#121212", "trips": "#f7f7f5", "fuel": "#ffffff", "schedules": "#f7f7f5", "charging": "#f7f7f5"}
 PLAY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3.5v17a1 1 0 0 0 1.5.86l14.2-8.5a1 1 0 0 0 0-1.72L5.5 2.64A1 1 0 0 0 4 3.5z"/></svg>'
 
 CSS = """
@@ -89,7 +91,7 @@ CSS = """
         .cta .secondary { color: var(--muted); font-weight: 700; text-decoration: none; }
         .cta .secondary:hover { color: var(--accent); }
         .hero-art { position: relative; display: flex; justify-content: center; }
-        .phone { width: min(300px, 80%); height: auto; border: 10px solid #141414; border-radius: 36px; background: #141414; box-shadow: var(--shadow); transform: rotate(3deg); }
+        .phone { width: min(300px, 80%); transform: rotate(3deg); }
         .hero-art .app-icon { position: absolute; width: 96px; height: 96px; left: 4%; bottom: 10%; transform: rotate(-8deg); }
 
         section { padding: 4rem 0; }
@@ -107,7 +109,29 @@ CSS = """
 
         .screens { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
         .screens figure { margin: 0; width: min(196px, 100%); text-align: center; }
-        .screens img { width: 100%; height: auto; border: 8px solid #141414; border-radius: 30px; background: #141414; box-shadow: var(--shadow); }
+        /* Phone frame around screenshots: bezel, punch-hole camera and side keys (as on the Passes Reader page) */
+        .device {
+            position: relative; display: block; padding: 3.5%;
+            border-radius: 13% / 7%;
+            background: linear-gradient(145deg, #3a3b45, #101014 45%, #24252c);
+            box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.14), inset 0 0 0 3px #08080a, var(--shadow);
+        }
+        .device img {
+            display: block; width: 100%; height: auto; border-radius: 9.5% / 5.2%;
+            /* status bar strip in the screenshot's own top colour, where the camera sits */
+            padding-top: 8%; background: var(--bar, #f7f7f5);
+        }
+        .device::after {
+            content: ""; position: absolute; top: 3.1%; left: 50%;
+            width: 4.2%; aspect-ratio: 1; transform: translateX(-50%);
+            border-radius: 50%; background: #0b0b0e; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.08);
+        }
+        .device::before {
+            content: ""; position: absolute; right: -1.2%; top: 20%;
+            width: 1.4%; height: 22%; border-radius: 0 3px 3px 0;
+            /* power key, gap, volume rocker */
+            background: linear-gradient(#2a2b32 0 30%, transparent 30% 42%, #2a2b32 42% 100%);
+        }
         .screens figcaption { margin-top: 0.75rem; color: var(--muted); font-size: 0.95rem; font-weight: 700; }
 
         .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; counter-reset: step; }
@@ -176,7 +200,7 @@ def page(lang, t, path, alt_path, alt_lang, alt_name, prefix):
                 </article>''' for f in t["features"])
     screens = "\n".join(
         f'''                <figure>
-                    <img src="{prefix}img/{s["img"]}.jpg" alt="{esc(s["alt"])}" width="720" height="1559" loading="lazy">
+                    <span class="device"><img src="{prefix}img/{s["img"]}.jpg" style="--bar: {BAR[s["img"]]}" alt="{esc(s["alt"])}" width="720" height="1559" loading="lazy"></span>
                     <figcaption>{s["caption"]}</figcaption>
                 </figure>''' for s in t["screens"])
     steps = "\n".join(
@@ -261,7 +285,7 @@ def page(lang, t, path, alt_path, alt_lang, alt_name, prefix):
                 </div>
             </div>
             <div class="hero-art">
-                <img class="phone" src="{prefix}img/car-light.jpg" alt="{esc(t["screens"][0]["alt"])}" width="720" height="1559">
+                <span class="device phone"><img src="{prefix}img/car-light.jpg" style="--bar: {BAR["car-light"]}" alt="{esc(t["screens"][0]["alt"])}" width="720" height="1559"></span>
                 <span class="app-icon"><img src="{prefix}img/icon.png" alt=""></span>
             </div>
         </div>
