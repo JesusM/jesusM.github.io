@@ -140,10 +140,6 @@
         .hero-art { position: relative; display: flex; justify-content: center; }
         .hero-art .phone {
             width: min(300px, 80%);
-            border: 10px solid #111;
-            border-radius: 36px;
-            background: #111;
-            box-shadow: var(--shadow);
             transform: rotate(3deg);
         }
         .hero-art .app-icon {
@@ -180,10 +176,29 @@
         .screens { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; }
         .screens { gap: 1.5rem; }
         .screens figure { margin: 0; width: min(240px, 100%); text-align: center; }
-        .screens img {
-            width: 100%;
-            border: 8px solid #111; border-radius: 30px; background: #111;
-            box-shadow: var(--shadow);
+        /* Phone frame around screenshots: bezel, punch-hole camera and side buttons */
+        .device {
+            position: relative; display: block;
+            padding: 3.5%;
+            border-radius: 13% / 7%;
+            background: linear-gradient(145deg, #3a3b45, #101014 45%, #24252c);
+            box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.14), inset 0 0 0 3px #08080a, var(--shadow);
+        }
+        .device img { display: block; width: 100%; border-radius: 9.5% / 5.2%;
+            /* status bar strip in the screenshot's own top colour, where the camera sits */
+            padding-top: 8%; background: var(--bar, #111);
+        }
+        .device::after {
+            content: ""; position: absolute; top: 3.1%; left: 50%;
+            width: 4.2%; aspect-ratio: 1; transform: translateX(-50%);
+            border-radius: 50%; background: #0b0b0e;
+            box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.08);
+        }
+        .device::before {
+            content: ""; position: absolute; right: -1.2%; top: 20%;
+            width: 1.4%; height: 22%; border-radius: 0 3px 3px 0;
+            /* power key, gap, volume rocker */
+            background: linear-gradient(#2a2b32 0 30%, transparent 30% 42%, #2a2b32 42% 100%);
         }
         .screens figcaption { margin-top: 0.75rem; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
 
@@ -283,7 +298,7 @@
                 </div>
             </div>
             <div class="hero-art">
-                <img class="phone" src="../img/home.jpg" alt="Passes Reader 显示卡券列表">
+                <span class="device phone"><img src="../img/home.jpg" style="--bar: #faf7fe" alt="Passes Reader 显示卡券列表"></span>
                 <span class="app-icon"><img src="../img/icon-bg.png" alt=""><img src="../img/icon-fg.png" alt=""></span>
             </div>
         </div>
@@ -353,19 +368,19 @@
             </div>
             <div class="screens">
                 <figure>
-                    <img src="../img/home.jpg" alt="主屏幕显示置顶卡券和搜索栏，每张卡券都有自己的配色" loading="lazy">
+                    <span class="device"><img src="../img/home.jpg" style="--bar: #faf7fe" alt="主屏幕显示置顶卡券和搜索栏，每张卡券都有自己的配色" loading="lazy"></span>
                     <figcaption>你的所有卡券</figcaption>
                 </figure>
                 <figure>
-                    <img src="../img/detail.jpg" alt="打开的登机牌，显示航线、座位和可切换为其他条形码格式的二维码" loading="lazy">
+                    <span class="device"><img src="../img/detail.jpg" style="--bar: #224a90" alt="打开的登机牌，显示航线、座位和可切换为其他条形码格式的二维码" loading="lazy"></span>
                     <figcaption>登机牌</figcaption>
                 </figure>
                 <figure>
-                    <img src="../img/concert.jpg" alt="演唱会门票，显示场馆、座位和条形码，以及添加到日历和分享按钮" loading="lazy">
+                    <span class="device"><img src="../img/concert.jpg" style="--bar: #29292a" alt="演唱会门票，显示场馆、座位和条形码，以及添加到日历和分享按钮" loading="lazy"></span>
                     <figcaption>活动门票</figcaption>
                 </figure>
                 <figure>
-                    <img src="../img/dark.jpg" alt="深色主题下的卡券列表" loading="lazy">
+                    <span class="device"><img src="../img/dark.jpg" style="--bar: #0d0e12" alt="深色主题下的卡券列表" loading="lazy"></span>
                     <figcaption>深色主题</figcaption>
                 </figure>
             </div>
