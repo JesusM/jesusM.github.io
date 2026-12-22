@@ -7,7 +7,7 @@ When the app is public on Google Play, set PLAY_LIVE = True and rebuild.
 """
 import html, json, pathlib
 
-PLAY_LIVE = False
+PLAY_LIVE = True
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 HERE = pathlib.Path(__file__).resolve().parent
 SITE = "https://jesusm.github.io"
