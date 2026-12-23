@@ -1,12 +1,12 @@
 {
   "title": "Outsize · El juego de preguntas sobre España: ¿cuál gana?",
   "store_title": "Outsize: quiz de España",
-  "description": "Outsize es un juego de preguntas sobre España: dos rivales y tocas el más alto, el más largo, el más grande o el más reciente. 367 cartas de montañas, ríos, islas, provincias, estadios, lugares y ciudades. Muy pronto en Android.",
+  "description": "Outsize es un juego de preguntas sobre España: dos rivales y tocas el más alto, el más largo, el más grande o el más reciente. 367 cartas de montañas, ríos, islas, provincias, estadios, lugares y ciudades. Gratis para Android.",
   "og_locale": "es_ES",
   "og_title": "Outsize · Dos rivales de España. ¿Cuál gana?",
   "og_image_alt": "Outsize: ¿Cuánto sabes de España?",
   "by": "por Jesús Manzano",
-  "eyebrow": "Muy pronto · Android",
+  "eyebrow": "Gratis para Android",
   "h1": "Dos rivales de España. ¿Cuál gana?",
   "lead": "Toca el más alto, el más largo, el más grande o el más reciente y alarga tu racha todo lo que puedas. Parece fácil hasta que lo juegas.",
   "play_small": "Disponible en",
@@ -40,7 +40,7 @@
   ],
   "faq_title": "Preguntas",
   "faq": [
-    {"q": "¿Cuándo sale?", "a": "Outsize está en pruebas. Saldrá primero en Google Play, y aquí tendrás el enlace."},
+    {"q": "¿Dónde lo descargo?", "a": "En <a href=\"https://play.google.com/store/apps/details?id=com.jesusm.outsize\">Google Play</a>, para Android. De momento solo está disponible en España."},
     {"q": "¿Es gratis?", "a": "Sí. Outsize es gratis y tiene anuncios. Si fallas en una partida libre, puedes ver un vídeo para seguir jugando, una vez por partida."},
     {"q": "¿Necesito conexión o una cuenta?", "a": "No. Puedes jugar sin conexión y sin registrarte. Tu mejor racha se guarda en tu móvil."},
     {"q": "¿Y si dos rivales están muy igualados?", "a": "Las parejas demasiado igualadas no salen: las fuentes no siempre coinciden y no sería justo."},
