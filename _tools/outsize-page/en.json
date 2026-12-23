@@ -1,0 +1,57 @@
+{
+  "title": "Outsize · The Spain quiz game: which one wins?",
+  "store_title": "Outsize: Spain Geography Quiz",
+  "description": "Outsize is a quiz game about Spain: two rivals, and you tap the taller, the longer, the bigger or the newer. 367 cards on mountains, rivers, islands, provinces, stadiums, landmarks and cities. Played in Spanish. Coming soon to Android.",
+  "og_locale": "en_GB",
+  "og_title": "Outsize · Two rivals from Spain. Which one wins?",
+  "og_image_alt": "Outsize: How well do you know Spain?",
+  "by": "by Jesús Manzano",
+  "eyebrow": "Coming soon · Android",
+  "h1": "Two rivals from Spain. Which one wins?",
+  "lead": "Tap the taller, the longer, the bigger or the newer, and keep your streak going as long as you can. The game is in Spanish, so it's good practice too.",
+  "play_small": "Get it on",
+  "soon_small": "Coming soon to",
+  "see_more": "See the topics",
+  "topics_title": "Eight topics, 367 cards",
+  "topics_sub": "From the peaks of the Pyrenees to football stadiums.",
+  "topics": [
+    {"icon": "mountain", "title": "Mountains", "text": "Which peak is higher?"},
+    {"icon": "river", "title": "Rivers", "text": "Which one is longer?"},
+    {"icon": "island", "title": "Islands", "text": "Which one is bigger?"},
+    {"icon": "province", "title": "Provinces", "text": "Which one is larger?"},
+    {"icon": "stadium", "title": "Stadiums", "text": "Which one holds more people?"},
+    {"icon": "landmark", "title": "Landmarks", "text": "Which one opened later?"},
+    {"icon": "city", "title": "Cities", "text": "Which one has more people?"},
+    {"icon": "people", "title": "Population", "text": "Which province has more people?"}
+  ],
+  "screens_title": "Top or bottom",
+  "screens_sub": "One question, two options and one tap.",
+  "screens": [
+    {"img": "question", "caption": "Pick a rival", "alt": "The question Which river is longer?, in Spanish, with the Segura on top and the Ebro below"},
+    {"img": "answer", "caption": "See the difference", "alt": "A correct answer: the Segura is 325 km long and the Ebro 910 km, with both rivers drawn to scale"},
+    {"img": "stadiums", "caption": "Switch topics", "alt": "The question Which stadium holds more people?, in Spanish, with Ciutat de València on top and Coliseum below"},
+    {"img": "streak", "caption": "Grow your streak", "alt": "The end of a game with a streak of 4 and buttons to watch a video and carry on, or play again"}
+  ],
+  "modes_title": "For a few minutes or for every day",
+  "modes": [
+    {"title": "Free run", "text": "Keep going until you miss. The pairs get closer as your streak grows."},
+    {"title": "Daily challenge", "text": "Ten questions a day, the same for everyone. Share your result to tease your friends."},
+    {"title": "Learn as you play", "text": "After every answer you see both figures, and in most topics the drawings change size to show the real difference."}
+  ],
+  "faq_title": "Questions",
+  "faq": [
+    {"q": "When will it be out?", "a": "Outsize is in testing now. It will come to Google Play first, and the link will be here."},
+    {"q": "Is the game in English?", "a": "No, the game itself is in Spanish. The questions are short, so it's a good way to practise while you get to know the country."},
+    {"q": "Is it free?", "a": "Yes. Outsize is free and has ads. If you miss in a free run, you can watch a video to keep playing, once per game."},
+    {"q": "Do I need a connection or an account?", "a": "No. You can play offline and without signing up. Your best streak is kept on your phone."},
+    {"q": "What if two rivals are very close?", "a": "Pairs that are too close to call never come up: sources don't always agree, and it wouldn't be fair."},
+    {"q": "What happens to my data?", "a": "Outsize has no accounts and no servers of its own. The ads come from Google AdMob. Read the <a href=\"/outsize/privacy/\">privacy policy</a>."}
+  ],
+  "banner_title": "The Ebro or the Guadiana?",
+  "banner_text": "Soon you'll be able to find out on Google Play.",
+  "banner_text_live": "Find out for free on your Android phone.",
+  "portfolio": "Portfolio",
+  "privacy": "Privacy policy",
+  "languages": "Languages",
+  "legal": "Google Play is a trademark of Google LLC."
+}

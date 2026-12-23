@@ -1,0 +1,56 @@
+{
+  "title": "Outsize · El juego de preguntas sobre España: ¿cuál gana?",
+  "store_title": "Outsize: quiz de España",
+  "description": "Outsize es un juego de preguntas sobre España: dos rivales y tocas el más alto, el más largo, el más grande o el más reciente. 367 cartas de montañas, ríos, islas, provincias, estadios, lugares y ciudades. Muy pronto en Android.",
+  "og_locale": "es_ES",
+  "og_title": "Outsize · Dos rivales de España. ¿Cuál gana?",
+  "og_image_alt": "Outsize: ¿Cuánto sabes de España?",
+  "by": "por Jesús Manzano",
+  "eyebrow": "Muy pronto · Android",
+  "h1": "Dos rivales de España. ¿Cuál gana?",
+  "lead": "Toca el más alto, el más largo, el más grande o el más reciente y alarga tu racha todo lo que puedas. Parece fácil hasta que lo juegas.",
+  "play_small": "Disponible en",
+  "soon_small": "Muy pronto en",
+  "see_more": "Mira los temas",
+  "topics_title": "Ocho temas, 367 cartas",
+  "topics_sub": "De los picos del Pirineo a los estadios de fútbol.",
+  "topics": [
+    {"icon": "mountain", "title": "Montañas", "text": "¿Qué cumbre es más alta?"},
+    {"icon": "river", "title": "Ríos", "text": "¿Cuál es más largo?"},
+    {"icon": "island", "title": "Islas", "text": "¿Cuál es más grande?"},
+    {"icon": "province", "title": "Provincias", "text": "¿Cuál es más extensa?"},
+    {"icon": "stadium", "title": "Estadios", "text": "¿En cuál cabe más gente?"},
+    {"icon": "landmark", "title": "Lugares", "text": "¿Cuál se inauguró más tarde?"},
+    {"icon": "city", "title": "Ciudades", "text": "¿Cuál tiene más habitantes?"},
+    {"icon": "people", "title": "Población", "text": "¿Qué provincia tiene más habitantes?"}
+  ],
+  "screens_title": "Arriba o abajo",
+  "screens_sub": "Una pregunta, dos opciones y un toque.",
+  "screens": [
+    {"img": "question", "caption": "Elige un rival", "alt": "Pregunta ¿Qué río es más largo?, con el Segura arriba y el Ebro abajo"},
+    {"img": "answer", "caption": "Mira la diferencia", "alt": "Respuesta correcta: el Segura mide 325 km y el Ebro 910 km, con los dos ríos dibujados a escala"},
+    {"img": "stadiums", "caption": "Cambia de tema", "alt": "Pregunta ¿En qué estadio cabe más gente?, con el Ciutat de València arriba y el Coliseum abajo"},
+    {"img": "streak", "caption": "Alarga tu racha", "alt": "Final de la partida con una racha de 4 y botones para ver un vídeo y seguir o jugar otra vez"}
+  ],
+  "modes_title": "Para un rato o para cada día",
+  "modes": [
+    {"title": "Partida libre", "text": "Sigue hasta que falles. Las parejas se ponen más reñidas a medida que crece tu racha."},
+    {"title": "Reto diario", "text": "Diez preguntas al día, las mismas para todos. Comparte tu resultado para picar a tus amigos."},
+    {"title": "Aprende jugando", "text": "Después de cada respuesta ves las dos cifras, y en casi todos los temas los dibujos cambian de tamaño para mostrar la diferencia real."}
+  ],
+  "faq_title": "Preguntas",
+  "faq": [
+    {"q": "¿Cuándo sale?", "a": "Outsize está en pruebas. Saldrá primero en Google Play, y aquí tendrás el enlace."},
+    {"q": "¿Es gratis?", "a": "Sí. Outsize es gratis y tiene anuncios. Si fallas en una partida libre, puedes ver un vídeo para seguir jugando, una vez por partida."},
+    {"q": "¿Necesito conexión o una cuenta?", "a": "No. Puedes jugar sin conexión y sin registrarte. Tu mejor racha se guarda en tu móvil."},
+    {"q": "¿Y si dos rivales están muy igualados?", "a": "Las parejas demasiado igualadas no salen: las fuentes no siempre coinciden y no sería justo."},
+    {"q": "¿Qué pasa con mis datos?", "a": "Outsize no tiene cuentas ni servidores propios. Los anuncios son de Google AdMob. Lee la <a href=\"/outsize/privacy/\">política de privacidad</a>."}
+  ],
+  "banner_title": "¿El Ebro o el Guadiana?",
+  "banner_text": "Muy pronto podrás comprobarlo en Google Play.",
+  "banner_text_live": "Compruébalo gratis en tu Android.",
+  "portfolio": "Portfolio",
+  "privacy": "Política de privacidad",
+  "languages": "Idiomas",
+  "legal": "Google Play es una marca de Google LLC."
+}
