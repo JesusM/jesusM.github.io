@@ -3,12 +3,12 @@
 
 Edit the texts in es.json / en.json and the layout below, then run:
     python3 _tools/outsize-page/build.py
-When the app is public on Google Play, set PLAY_LIVE = True, update "eyebrow", "description"
-and the first FAQ answer in both JSON files, and rebuild.
+The app is on Google Play in Spain only. If it opens to more countries, update countriesSupported here
+and "eyebrow", "description", "banner_text_live" and the first FAQ answer in the JSON files, and rebuild.
 """
 import html, json, pathlib
 
-PLAY_LIVE = False
+PLAY_LIVE = True
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 HERE = pathlib.Path(__file__).resolve().parent
 SITE = "https://jesusm.github.io"
@@ -190,7 +190,7 @@ def page(lang, t, path, prefix):
         "operatingSystem": "Android", "applicationCategory": "GameApplication",
         "url": url, "image": f"{SITE}/outsize/img/icon-512.png",
         "screenshot": [f"{SITE}/outsize/img/{s['img']}.jpg" for s in t["screens"]],
-        "inLanguage": "es",
+        "inLanguage": "es", "countriesSupported": "ES",
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
         "author": {"@type": "Person", "name": "Jesús Manzano", "url": f"{SITE}/"},
         "privacyPolicy": f"{SITE}/outsize/privacy/",
