@@ -23,6 +23,9 @@ ICONS = {
     "landmark": "M12 2L2 7.500V10h20V7.500zM4 11.500h3V18H4zm6.500 0h3V18h-3zm6.500 0h3V18h-3zM2 19.500h20V22H2z",
     "city": "M15 11V5l-3-3-3 3v2H3v14h18V11h-6zm-8 8H5v-2h2v2zm0-4H5v-2h2v2zm0-4H5V9h2v2zm6 8h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V9h2v2zm0-4h-2V5h2v2zm6 12h-2v-2h2v2zm0-4h-2v-2h2v2z",
     "people": "M16 11c1.660 0 2.990-1.340 2.990-3S17.660 5 16 5s-3 1.340-3 3 1.340 3 3 3zm-8 0c1.660 0 2.990-1.340 2.990-3S9.660 5 8 5 5 6.340 5 8s1.340 3 3 3zm0 2c-2.330 0-7 1.170-7 3.500V19h14v-2.500C15 14.170 10.330 13 8 13zm8 0c-.29 0-.62.02-.97.05 1.160.84 1.970 1.970 1.970 3.450V19h6v-2.500c0-2.330-4.670-3.500-7-3.500z",
+    "altitude": "M2 21l7-10h6l7 10zM8 9V4.500h2.500V2h3v2.500H16V9z",
+    "rain": "M18.500 8A6 6 0 0 0 7.200 6.300 4.500 4.500 0 0 0 6.500 15h12a3.500 3.500 0 0 0 0-7zM7.500 17h2.200L8.200 21.500H6zM12 17h2.200l-1.500 4.500h-2.200zM16.500 17h2.200l-1.500 4.500H15z",
+    "club": "M11 2.400v19.200C6.900 19.700 4 15.700 4 11V5zM13 2.400L20 5v6c0 4.700-2.900 8.700-7 10.600z",
 }
 PLAY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3.5v17a1 1 0 0 0 1.5.86l14.2-8.5a1 1 0 0 0 0-1.72L5.5 2.64A1 1 0 0 0 4 3.5z"/></svg>'
 
@@ -85,8 +88,8 @@ CSS = """
         /* Bottom half: the teal rival */
         .topics-band { background: var(--teal); color: var(--on-teal); padding: 6.5rem 0 5rem; }
         .topics-band .section-title p { color: inherit; }
-        .topics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; list-style: none; margin: 0; padding: 0; }
-        .topic { background: var(--teal-deep); border-radius: 22px; padding: 1.4rem; }
+        .topics { --columns: 4; display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; list-style: none; margin: 0; padding: 0; }
+        .topic { width: calc((100% - (var(--columns) - 1) * 1rem) / var(--columns)); background: var(--teal-deep); border-radius: 22px; padding: 1.4rem; }
         .topic svg { display: block; width: 40px; height: 40px; color: var(--yellow); margin-bottom: 0.9rem; }
         .topic h3 { font-size: 1.35rem; margin-bottom: 0.25rem; }
         .topic p { margin: 0; line-height: 1.4; }
@@ -134,7 +137,8 @@ CSS = """
             .hero-grid { grid-template-columns: 1fr; text-align: center; gap: 2.5rem; padding-top: 1rem; }
             .lead { margin-left: auto; margin-right: auto; }
             .cta { justify-content: center; }
-            .topics, .screens { grid-template-columns: repeat(2, 1fr); }
+            .topics { --columns: 2; }
+            .screens { grid-template-columns: repeat(2, 1fr); }
             .modes { grid-template-columns: 1fr; }
         }
         @media (max-width: 480px) {

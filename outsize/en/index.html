@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Outsize · The Spain quiz game: which one wins?</title>
-    <meta name="description" content="Outsize is a quiz game about Spain: two rivals, and you tap the taller, the longer, the bigger or the newer. 367 cards on mountains, rivers, islands, provinces, stadiums, landmarks and cities. Played in Spanish. Free for Android, only in Spain for now.">
+    <meta name="description" content="Outsize is a quiz game about Spain: two rivals, one question and one tap. 505 cards on mountains, rivers, islands, provinces, cities, stadiums, landmarks, rain and football. Played in Spanish. Free for Android, only in Spain for now.">
     <link rel="canonical" href="https://jesusm.github.io/outsize/en/">
     <meta name="theme-color" content="#ff6a45">
     <meta property="og:type" content="website">
@@ -13,7 +13,7 @@
     <meta property="og:locale" content="en_GB">
     <meta property="og:url" content="https://jesusm.github.io/outsize/en/">
     <meta property="og:title" content="Outsize · Two rivals from Spain. Which one wins?">
-    <meta property="og:description" content="Outsize is a quiz game about Spain: two rivals, and you tap the taller, the longer, the bigger or the newer. 367 cards on mountains, rivers, islands, provinces, stadiums, landmarks and cities. Played in Spanish. Free for Android, only in Spain for now.">
+    <meta property="og:description" content="Outsize is a quiz game about Spain: two rivals, one question and one tap. 505 cards on mountains, rivers, islands, provinces, cities, stadiums, landmarks, rain and football. Played in Spanish. Free for Android, only in Spain for now.">
     <meta property="og:image" content="https://jesusm.github.io/outsize/img/feature-en.png">
     <meta property="og:image:alt" content="Outsize: How well do you know Spain?">
     <meta name="twitter:card" content="summary_large_image">
@@ -24,7 +24,7 @@
     "@type": "MobileApplication",
     "name": "Outsize",
     "alternateName": "Outsize: Spain Geography Quiz",
-    "description": "Outsize is a quiz game about Spain: two rivals, and you tap the taller, the longer, the bigger or the newer. 367 cards on mountains, rivers, islands, provinces, stadiums, landmarks and cities. Played in Spanish. Free for Android, only in Spain for now.",
+    "description": "Outsize is a quiz game about Spain: two rivals, one question and one tap. 505 cards on mountains, rivers, islands, provinces, cities, stadiums, landmarks, rain and football. Played in Spanish. Free for Android, only in Spain for now.",
     "operatingSystem": "Android",
     "applicationCategory": "GameApplication",
     "url": "https://jesusm.github.io/outsize/en/",
@@ -117,8 +117,8 @@
         /* Bottom half: the teal rival */
         .topics-band { background: var(--teal); color: var(--on-teal); padding: 6.5rem 0 5rem; }
         .topics-band .section-title p { color: inherit; }
-        .topics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; list-style: none; margin: 0; padding: 0; }
-        .topic { background: var(--teal-deep); border-radius: 22px; padding: 1.4rem; }
+        .topics { --columns: 4; display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; list-style: none; margin: 0; padding: 0; }
+        .topic { width: calc((100% - (var(--columns) - 1) * 1rem) / var(--columns)); background: var(--teal-deep); border-radius: 22px; padding: 1.4rem; }
         .topic svg { display: block; width: 40px; height: 40px; color: var(--yellow); margin-bottom: 0.9rem; }
         .topic h3 { font-size: 1.35rem; margin-bottom: 0.25rem; }
         .topic p { margin: 0; line-height: 1.4; }
@@ -166,7 +166,8 @@
             .hero-grid { grid-template-columns: 1fr; text-align: center; gap: 2.5rem; padding-top: 1rem; }
             .lead { margin-left: auto; margin-right: auto; }
             .cta { justify-content: center; }
-            .topics, .screens { grid-template-columns: repeat(2, 1fr); }
+            .topics { --columns: 2; }
+            .screens { grid-template-columns: repeat(2, 1fr); }
             .modes { grid-template-columns: 1fr; }
         }
         @media (max-width: 480px) {
@@ -210,8 +211,8 @@
     <section id="topics" class="topics-band">
         <div class="container">
             <div class="section-title">
-                <h2>Eight topics, 367 cards</h2>
-                <p>From the peaks of the Pyrenees to football stadiums.</p>
+                <h2>Eleven topics, 505 cards</h2>
+                <p>From the peaks of the Pyrenees to the rain in San Sebastián.</p>
             </div>
             <ul class="topics">
                 <li class="topic">
@@ -253,6 +254,21 @@
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16 11c1.660 0 2.990-1.340 2.990-3S17.660 5 16 5s-3 1.340-3 3 1.340 3 3 3zm-8 0c1.660 0 2.990-1.340 2.990-3S9.660 5 8 5 5 6.340 5 8s1.340 3 3 3zm0 2c-2.330 0-7 1.170-7 3.500V19h14v-2.500C15 14.170 10.330 13 8 13zm8 0c-.29 0-.62.02-.97.05 1.160.84 1.970 1.970 1.970 3.450V19h6v-2.500c0-2.330-4.670-3.500-7-3.500z"/></svg>
                     <h3>Population</h3>
                     <p>Which province has more people?</p>
+                </li>
+                <li class="topic">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 21l7-10h6l7 10zM8 9V4.500h2.500V2h3v2.500H16V9z"/></svg>
+                    <h3>Altitude</h3>
+                    <p>Which city is higher up?</p>
+                </li>
+                <li class="topic">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.500 8A6 6 0 0 0 7.200 6.300 4.500 4.500 0 0 0 6.500 15h12a3.500 3.500 0 0 0 0-7zM7.500 17h2.200L8.200 21.500H6zM12 17h2.200l-1.500 4.500h-2.200zM16.500 17h2.200l-1.500 4.500H15z"/></svg>
+                    <h3>Rain</h3>
+                    <p>Where does it rain more in a year?</p>
+                </li>
+                <li class="topic">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 2.400v19.200C6.900 19.700 4 15.700 4 11V5zM13 2.400L20 5v6c0 4.700-2.900 8.700-7 10.600z"/></svg>
+                    <h3>Football</h3>
+                    <p>Which club is younger?</p>
                 </li>
             </ul>
         </div>

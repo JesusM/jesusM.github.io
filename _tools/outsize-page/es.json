@@ -1,7 +1,7 @@
 {
   "title": "Outsize · El juego de preguntas sobre España: ¿cuál gana?",
   "store_title": "Outsize: quiz de España",
-  "description": "Outsize es un juego de preguntas sobre España: dos rivales y tocas el más alto, el más largo, el más grande o el más reciente. 367 cartas de montañas, ríos, islas, provincias, estadios, lugares y ciudades. Gratis para Android.",
+  "description": "Outsize es un juego de preguntas sobre España: dos rivales, una pregunta y un toque. 505 cartas de montañas, ríos, islas, provincias, ciudades, estadios, lugares, lluvia y fútbol. Gratis para Android.",
   "og_locale": "es_ES",
   "og_title": "Outsize · Dos rivales de España. ¿Cuál gana?",
   "og_image_alt": "Outsize: ¿Cuánto sabes de España?",
@@ -12,8 +12,8 @@
   "play_small": "Disponible en",
   "soon_small": "Muy pronto en",
   "see_more": "Mira los temas",
-  "topics_title": "Ocho temas, 367 cartas",
-  "topics_sub": "De los picos del Pirineo a los estadios de fútbol.",
+  "topics_title": "Once temas, 505 cartas",
+  "topics_sub": "De los picos del Pirineo a la lluvia de San Sebastián.",
   "topics": [
     {"icon": "mountain", "title": "Montañas", "text": "¿Qué cumbre es más alta?"},
     {"icon": "river", "title": "Ríos", "text": "¿Cuál es más largo?"},
@@ -22,7 +22,10 @@
     {"icon": "stadium", "title": "Estadios", "text": "¿En cuál cabe más gente?"},
     {"icon": "landmark", "title": "Lugares", "text": "¿Cuál se inauguró más tarde?"},
     {"icon": "city", "title": "Ciudades", "text": "¿Cuál tiene más habitantes?"},
-    {"icon": "people", "title": "Población", "text": "¿Qué provincia tiene más habitantes?"}
+    {"icon": "people", "title": "Población", "text": "¿Qué provincia tiene más habitantes?"},
+    {"icon": "altitude", "title": "Altitud", "text": "¿Qué ciudad está más alta?"},
+    {"icon": "rain", "title": "Lluvia", "text": "¿Dónde llueve más al año?"},
+    {"icon": "club", "title": "Fútbol", "text": "¿Qué club es más joven?"}
   ],
   "screens_title": "Arriba o abajo",
   "screens_sub": "Una pregunta, dos opciones y un toque.",
