@@ -1,7 +1,7 @@
 {
   "title": "Outsize · The Spain quiz game: which one wins?",
   "store_title": "Outsize: Spain Geography Quiz",
-  "description": "Outsize is a quiz game about Spain: two rivals, and you tap the taller, the longer, the bigger or the newer. 367 cards on mountains, rivers, islands, provinces, stadiums, landmarks and cities. Played in Spanish. Free for Android, only in Spain for now.",
+  "description": "Outsize is a quiz game about Spain: two rivals, one question and one tap. 505 cards on mountains, rivers, islands, provinces, cities, stadiums, landmarks, rain and football. Played in Spanish. Free for Android, only in Spain for now.",
   "og_locale": "en_GB",
   "og_title": "Outsize · Two rivals from Spain. Which one wins?",
   "og_image_alt": "Outsize: How well do you know Spain?",
@@ -12,8 +12,8 @@
   "play_small": "Get it on",
   "soon_small": "Coming soon to",
   "see_more": "See the topics",
-  "topics_title": "Eight topics, 367 cards",
-  "topics_sub": "From the peaks of the Pyrenees to football stadiums.",
+  "topics_title": "Eleven topics, 505 cards",
+  "topics_sub": "From the peaks of the Pyrenees to the rain in San Sebastián.",
   "topics": [
     {"icon": "mountain", "title": "Mountains", "text": "Which peak is higher?"},
     {"icon": "river", "title": "Rivers", "text": "Which one is longer?"},
@@ -22,7 +22,10 @@
     {"icon": "stadium", "title": "Stadiums", "text": "Which one holds more people?"},
     {"icon": "landmark", "title": "Landmarks", "text": "Which one opened later?"},
     {"icon": "city", "title": "Cities", "text": "Which one has more people?"},
-    {"icon": "people", "title": "Population", "text": "Which province has more people?"}
+    {"icon": "people", "title": "Population", "text": "Which province has more people?"},
+    {"icon": "altitude", "title": "Altitude", "text": "Which city is higher up?"},
+    {"icon": "rain", "title": "Rain", "text": "Where does it rain more in a year?"},
+    {"icon": "club", "title": "Football", "text": "Which club is younger?"}
   ],
   "screens_title": "Top or bottom",
   "screens_sub": "One question, two options and one tap.",
