@@ -219,8 +219,10 @@ def page(lang, t, path, alt_path, alt_lang, alt_name, prefix):
     <meta property="og:url" content="{url}">
     <meta property="og:title" content="{esc(t["og_title"])}">
     <meta property="og:description" content="{esc(t["description"])}">
-    <meta property="og:image" content="{SITE}/reposta/img/map.jpg">
-    <meta property="og:image:alt" content="{esc(t["screens"][0]["alt"])}">
+    <meta property="og:image" content="{SITE}/reposta/img/share.jpg">
+    <meta property="og:image:width" content="1024">
+    <meta property="og:image:height" content="500">
+    <meta property="og:image:alt" content="{esc(t["store_title"])}">
     <meta name="twitter:card" content="summary_large_image">{play_meta}
     <script type="application/ld+json">
 {json.dumps(ld, ensure_ascii=False, indent=4)}
