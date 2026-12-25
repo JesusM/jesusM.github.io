@@ -1,20 +1,27 @@
 {
-  "title": "Outsize · El juego de preguntas sobre España: ¿cuál gana?",
-  "store_title": "Outsize: quiz de España",
-  "description": "Outsize es un juego de preguntas sobre España: dos rivales, una pregunta y un toque. 505 cartas de montañas, ríos, islas, provincias, ciudades, estadios, lugares, lluvia y fútbol. Gratis para Android.",
+  "title": "Outsize · El juego de preguntas: dos rivales, ¿cuál gana?",
+  "store_title": "Outsize: Quiz Geografía España",
+  "description": "Outsize es un juego de preguntas: dos rivales, una pregunta y un toque. 801 cartas de geografía de España, famosos, cine, series, marcas, inventos, comida, animales y fútbol. Gratis para Android.",
   "og_locale": "es_ES",
-  "og_title": "Outsize · Dos rivales de España. ¿Cuál gana?",
+  "og_title": "Outsize · Dos rivales. ¿Cuál gana?",
   "og_image_alt": "Outsize: ¿Cuánto sabes de España?",
   "by": "por Jesús Manzano",
   "eyebrow": "Gratis para Android",
-  "h1": "Dos rivales de España. ¿Cuál gana?",
+  "h1": "Dos rivales. ¿Cuál gana?",
   "lead": "Toca el más alto, el más largo, el más grande o el más reciente y alarga tu racha todo lo que puedas. Parece fácil hasta que lo juegas.",
   "play_small": "Disponible en",
   "soon_small": "Muy pronto en",
   "see_more": "Mira los temas",
-  "topics_title": "Once temas, 505 cartas",
-  "topics_sub": "De los picos del Pirineo a la lluvia de San Sebastián.",
+  "topics_title": "18 temas, 801 cartas",
+  "topics_sub": "De los picos del Pirineo a las calorías de los churros.",
   "topics": [
+    {"icon": "star", "title": "Famosos", "text": "¿Quién nació más tarde?"},
+    {"icon": "film", "title": "Cine", "text": "¿Qué película es más reciente?"},
+    {"icon": "tv", "title": "Series", "text": "¿Cuál se estrenó más tarde?"},
+    {"icon": "bag", "title": "Marcas", "text": "¿Cuál es más joven?"},
+    {"icon": "bulb", "title": "Inventos", "text": "¿Qué se inventó más tarde?"},
+    {"icon": "food", "title": "Comida", "text": "¿Qué tiene más calorías?"},
+    {"icon": "paw", "title": "Animales", "text": "¿Qué embarazo dura más?"},
     {"icon": "mountain", "title": "Montañas", "text": "¿Qué cumbre es más alta?"},
     {"icon": "river", "title": "Ríos", "text": "¿Cuál es más largo?"},
     {"icon": "island", "title": "Islas", "text": "¿Cuál es más grande?"},
@@ -39,7 +46,7 @@
   "modes": [
     {"title": "Partida libre", "text": "Sigue hasta que falles. Las parejas se ponen más reñidas a medida que crece tu racha."},
     {"title": "Reto diario", "text": "Diez preguntas al día, las mismas para todos. Comparte tu resultado para picar a tus amigos."},
-    {"title": "Aprende jugando", "text": "Después de cada respuesta ves las dos cifras, y en casi todos los temas los dibujos cambian de tamaño para mostrar la diferencia real."}
+    {"title": "Aprende jugando", "text": "Después de cada respuesta ves las dos cifras, y en muchos temas los dibujos cambian de tamaño para mostrar la diferencia real."}
   ],
   "faq_title": "Preguntas",
   "faq": [
