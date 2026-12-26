@@ -1,20 +1,27 @@
 {
-  "title": "Outsize · The Spain quiz game: which one wins?",
-  "store_title": "Outsize: Spain Geography Quiz",
-  "description": "Outsize is a quiz game about Spain: two rivals, one question and one tap. 505 cards on mountains, rivers, islands, provinces, cities, stadiums, landmarks, rain and football. Played in Spanish. Free for Android, only in Spain for now.",
+  "title": "Outsize · The quiz game: two rivals, which one wins?",
+  "store_title": "Outsize: Spanish Trivia Quiz",
+  "description": "Outsize is a quiz game: two rivals, one question and one tap. 801 cards on the geography of Spain, famous people, films, TV series, brands, inventions, food, animals and football. Played in Spanish. Free for Android, only in Spain for now.",
   "og_locale": "en_GB",
-  "og_title": "Outsize · Two rivals from Spain. Which one wins?",
+  "og_title": "Outsize · Two rivals. Which one wins?",
   "og_image_alt": "Outsize: How well do you know Spain?",
   "by": "by Jesús Manzano",
   "eyebrow": "Free for Android · Only in Spain for now",
-  "h1": "Two rivals from Spain. Which one wins?",
+  "h1": "Two rivals. Which one wins?",
   "lead": "Tap the taller, the longer, the bigger or the newer, and keep your streak going as long as you can. The game is in Spanish, so it's good practice too.",
   "play_small": "Get it on",
   "soon_small": "Coming soon to",
   "see_more": "See the topics",
-  "topics_title": "Eleven topics, 505 cards",
-  "topics_sub": "From the peaks of the Pyrenees to the rain in San Sebastián.",
+  "topics_title": "18 topics, 801 cards",
+  "topics_sub": "From the peaks of the Pyrenees to the calories in churros.",
   "topics": [
+    {"icon": "star", "title": "Famous people", "text": "Who was born later?"},
+    {"icon": "film", "title": "Films", "text": "Which one is newer?"},
+    {"icon": "tv", "title": "TV series", "text": "Which one started later?"},
+    {"icon": "bag", "title": "Brands", "text": "Which one is younger?"},
+    {"icon": "bulb", "title": "Inventions", "text": "Which one came later?"},
+    {"icon": "food", "title": "Food", "text": "Which one has more calories?"},
+    {"icon": "paw", "title": "Animals", "text": "Which pregnancy lasts longer?"},
     {"icon": "mountain", "title": "Mountains", "text": "Which peak is higher?"},
     {"icon": "river", "title": "Rivers", "text": "Which one is longer?"},
     {"icon": "island", "title": "Islands", "text": "Which one is bigger?"},
@@ -39,7 +46,7 @@
   "modes": [
     {"title": "Free run", "text": "Keep going until you miss. The pairs get closer as your streak grows."},
     {"title": "Daily challenge", "text": "Ten questions a day, the same for everyone. Share your result to tease your friends."},
-    {"title": "Learn as you play", "text": "After every answer you see both figures, and in most topics the drawings change size to show the real difference."}
+    {"title": "Learn as you play", "text": "After every answer you see both figures, and in many topics the drawings change size to show the real difference."}
   ],
   "faq_title": "Questions",
   "faq": [
