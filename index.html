@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <title>Jesús Manzano | Android Engineer</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portfolio de Jesús Manzano, Android Software Engineer.">
+    <meta name="description" content="Jesús Manzano, Android engineer in fintech and maker of Passes Reader, Reposta and Outsize.">
     <meta name="theme-color" content="#5b5ff5">
     <link rel="icon" href="img/favicon.ico" type="image/x-icon">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,6 +38,31 @@
                 --blob-2: rgba(139, 61, 240, 0.22);
             }
         }
+        :root[data-theme=dark] {
+                --bg: #0c0d18;
+                --surface: rgba(24, 26, 46, 0.7);
+                --surface-solid: #181a2e;
+                --text: #eef0ff;
+                --muted: #a3a8c8;
+                --border: rgba(255, 255, 255, 0.08);
+                --shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.7);
+                --blob-1: rgba(84, 112, 255, 0.25);
+                --blob-2: rgba(139, 61, 240, 0.22);
+            }
+        :root[data-theme=light] {
+            --accent-1: #5470ff;
+            --accent-2: #8b3df0;
+            --gradient: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            --bg: #f6f7fb;
+            --surface: rgba(255, 255, 255, 0.75);
+            --surface-solid: #ffffff;
+            --text: #14152a;
+            --muted: #5d6180;
+            --border: rgba(20, 21, 42, 0.08);
+            --shadow: 0 20px 50px -20px rgba(40, 40, 120, 0.25);
+            --blob-1: rgba(84, 112, 255, 0.22);
+            --blob-2: rgba(139, 61, 240, 0.18);
+        }
         * { box-sizing: border-box; }
         body {
             margin: 0;
@@ -61,7 +86,7 @@
         body::before { top: -25vmax; left: -15vmax; background: radial-gradient(circle, var(--blob-1), transparent 70%); }
         body::after { bottom: -30vmax; right: -20vmax; background: radial-gradient(circle, var(--blob-2), transparent 70%); }
 
-        main { width: min(860px, 100% - 2.5rem); margin: 0 auto; padding: 4.5rem 0 2rem; }
+        main { width: min(960px, 100% - 2.5rem); margin: 0 auto; padding: 4.5rem 0 2rem; }
 
         /* Hero */
         .hero { text-align: center; animation: rise 0.6s ease both; }
@@ -165,19 +190,6 @@
         }
         .job p { margin: 0.45rem 0 0; color: var(--muted); font-size: 0.95rem; }
 
-        /* Apps */
-        .apps-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
-        .app-card {
-            display: flex; gap: 1rem; align-items: flex-start;
-            padding: 1.25rem;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-            text-decoration: none; color: inherit;
-            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
-        }
-        .app-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: rgba(84, 112, 255, 0.45); }
         .app-icon {
             position: relative; overflow: hidden; flex-shrink: 0;
             width: 56px; height: 56px; border-radius: 16px;
@@ -187,10 +199,65 @@
         }
         .app-icon img { position: absolute; inset: -25%; width: 150%; height: 150%; }
         .app-icon svg { width: 28px; height: 28px; }
-        .app-card h3 { margin: 0; font-size: 1.05rem; font-weight: 700; display: flex; align-items: center; gap: 0.35rem; }
-        .app-card h3 svg { width: 16px; height: 16px; opacity: 0.5; transition: transform 0.2s, opacity 0.2s; }
-        .app-card:hover h3 svg { transform: translateX(3px); opacity: 1; }
-        .app-card p { margin: 0.3rem 0 0; font-size: 0.9rem; color: var(--muted); }
+
+        /* Dot pattern behind the hero, fading out */
+        .dots { position: absolute; inset: 0 0 auto; height: 520px; z-index: -1; pointer-events: none;
+            background: radial-gradient(circle, var(--accent-1) 1.1px, transparent 1.4px) 0 0 / 22px 22px; opacity: .38;
+            -webkit-mask: radial-gradient(ellipse 60% 75% at 50% 25%, #000, transparent); mask: radial-gradient(ellipse 60% 75% at 50% 25%, #000, transparent); }
+
+        /* Bento grid of apps */
+        .bento { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+        .tile { position: relative; overflow: hidden; display: flex; flex-direction: column; border-radius: 24px;
+            background: var(--surface-solid); border: 1px solid var(--border); transition: transform .2s, box-shadow .2s; }
+        .tile:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+        .tile:focus-within { outline: 2px solid var(--accent-1); outline-offset: 3px; }
+        .tile .body { padding: 1.4rem 1.4rem 1.25rem; }
+        .tile .top { display: flex; align-items: center; gap: .85rem; margin-bottom: .75rem; }
+        .tile .app-icon { width: 48px; height: 48px; border-radius: 14px; }
+        .tile .app-icon .fill { inset: 0; width: 100%; height: 100%; }
+        .tile h3 { margin: 0; font-size: 1.2rem; letter-spacing: -.015em; line-height: 1.2; }
+        .tile h3 a { color: inherit; text-decoration: none; outline: none; }
+        .tile h3 a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+        .tile p { margin: 0; color: var(--muted); font-size: .95rem; }
+        .play { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; margin-top: 1rem; padding: 0 1.05rem;
+            border-radius: 999px; background: var(--text); color: var(--bg); font-size: .88rem; font-weight: 600; text-decoration: none; }
+        .play:hover { opacity: .86; }
+        .play svg { width: 14px; height: 14px; }
+        .soon { margin-left: auto; padding: .2rem .7rem; border-radius: 999px; background: rgba(139, 61, 240, .14); color: var(--soon); font-size: .8rem; font-weight: 600; white-space: nowrap; }
+        :root { --soon: #7429d1; } :root[data-theme=light] { --soon: #7429d1; }
+        @media (prefers-color-scheme: dark) { :root:not([data-theme=light]) { --soon: #c9a2ff; } } :root[data-theme=dark] { --soon: #c9a2ff; }
+
+        /* Phone frames, cropped by the tile */
+        .stage { flex: none; display: flex; justify-content: center; gap: 1.25rem; height: 330px; margin-top: auto; padding: 1.75rem 1rem 0; overflow: hidden; }
+        .phone { flex: none; align-self: flex-start; width: 214px; padding: 7px; border-radius: 32px; background: #15161f; box-shadow: 0 24px 40px -18px rgba(0, 0, 0, .55); transition: transform .35s ease; }
+        .phone img { display: block; width: 100%; height: auto; border-radius: 25px; }
+        .tile:hover .phone { transform: translateY(-8px); }
+        .reposta .stage { background: #ff8b3d; } .outsize .stage { background: #ffd84a; }
+        .volvo .stage { background: #a9bccb; } .watch .stage { background: #f5bc70; }
+        .passes { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+        .passes .body { align-self: center; padding: 2rem; }
+        .passes h3 { font-size: 1.6rem; } .passes p { font-size: 1.02rem; }
+        .passes .stage { height: 380px; background: var(--gradient); }
+        .passes .phone + .phone { margin-top: 2.75rem; }
+
+        /* Glow that follows the cursor (mouse only) */
+        .glow { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .3s;
+            background: radial-gradient(260px circle at var(--x, 50%) var(--y, 50%), rgba(110, 100, 255, .2), transparent 75%); }
+        @media (hover: hover) { .tile:hover .glow { opacity: 1; } }
+
+        /* Light travelling round the featured tile */
+        @property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+        .beam { position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: inherit; padding: 2px;
+            background: conic-gradient(from var(--a), transparent 0 72%, var(--accent-1) 84%, #d9a6ff 97%, transparent);
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+            mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); animation: beam 7s linear infinite; }
+        @keyframes beam { to { --a: 360deg; } }
+        @media (max-width: 640px) {
+            .bento, .passes { grid-template-columns: minmax(0, 1fr); }
+            .passes .body { padding: 1.4rem; } .passes h3 { font-size: 1.35rem; }
+            .passes .stage { height: 300px; } .passes .phone { width: 160px; border-radius: 26px; } .passes .phone img { border-radius: 19px; }
+        }
+        @media (prefers-reduced-motion: reduce) { .beam { display: none; } .tile, .phone, .glow { transition: none; } .tile:hover, .tile:hover .phone { transform: none; } }
 
         footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 3.5rem 0 2.5rem; }
 
@@ -198,18 +265,18 @@
         @keyframes rise { from { transform: translateY(12px); } to { transform: none; } }
         @media (max-width: 640px) {
             main { padding-top: 3rem; }
-            .apps-grid { grid-template-columns: 1fr; }
         }
         @media (prefers-reduced-motion: reduce) {
             .hero, section { animation: none; }
-            .links a, .job, .app-card, .app-card h3 svg { transition: none; }
+            .links a, .job { transition: none; }
         }
     </style>
 </head>
 <body>
+<div class="dots"></div>
 <main>
     <header class="hero">
-        <div class="avatar"><img src="img/photo-480.jpg" alt="Foto de Jesús Manzano"></div>
+        <div class="avatar"><img src="img/photo-480.jpg" alt="Jesús Manzano"></div>
         <h1>Jesús Manzano</h1>
         <h2><span class="accent">Android</span> Software Engineer</h2>
         <nav class="links">
@@ -228,6 +295,57 @@
         </nav>
     </header>
 
+    <section class="apps" id="apps">
+        <h2 class="section-title">My Personal Apps</h2>
+        <div class="bento">
+            <article class="tile passes">
+                <div class="body">
+                    <div class="top"><span class="app-icon"><img src="passesreader/img/icon-bg.png" alt=""><img src="passesreader/img/icon-fg.png" alt=""></span><h3><a href="passesreader/">Passes Reader</a></h3></div>
+                    <p>Open Apple Wallet passes (.pkpass) on Android, with reminders, a widget and backups.</p>
+                    <a class="play" href="https://play.google.com/store/apps/details?id=com.jesusm.passesreader" target="_blank" rel="noopener noreferrer" aria-label="Passes Reader on Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 2.5v19L21 12z"/></svg>Google Play</a>
+                </div>
+                <div class="stage"><div class="phone"><img src="passesreader/img/home.jpg" alt="Passes Reader showing a list of flight, concert and train passes" width="600" height="1094"></div><div class="phone"><img src="passesreader/img/detail.jpg" alt="A boarding pass open with its QR code" width="600" height="1094"></div></div>
+                <span class="glow"></span><span class="beam"></span>
+            </article>
+            <article class="tile reposta">
+                <div class="body">
+                    <div class="top"><span class="app-icon"><img class="fill" src="reposta/img/icon.png" alt=""></span><h3><a href="reposta/en/">Reposta</a></h3></div>
+                    <p>Find the cheapest petrol station near you in Spain, with official prices, a price map and price drop alerts.</p>
+                    <a class="play" href="https://play.google.com/store/apps/details?id=com.jesusm.fuelstations" target="_blank" rel="noopener noreferrer" aria-label="Reposta on Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 2.5v19L21 12z"/></svg>Google Play</a>
+                </div>
+                <div class="stage"><div class="phone"><img src="reposta/img/map.jpg" alt="Reposta showing petrol prices on a map of Getafe" width="720" height="1422"></div></div>
+                <span class="glow"></span>
+            </article>
+            <article class="tile outsize">
+                <div class="body">
+                    <div class="top"><span class="app-icon"><img class="fill" src="outsize/img/icon.png" alt=""></span><h3><a href="outsize/en/">Outsize</a></h3></div>
+                    <p>A quiz game in Spanish, from rivers to film stars. Two rivals, one tap: which is taller, longer, bigger or newer?</p>
+                    <a class="play" href="https://play.google.com/store/apps/details?id=com.jesusm.outsize" target="_blank" rel="noopener noreferrer" aria-label="Outsize on Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 2.5v19L21 12z"/></svg>Google Play</a>
+                </div>
+                <div class="stage"><div class="phone"><img src="outsize/img/question.jpg" alt="Outsize asking which river is longer, the Segura or the Ebro" width="720" height="1541"></div></div>
+                <span class="glow"></span>
+            </article>
+            <article class="tile volvo">
+                <div class="body">
+                    <div class="top"><span class="app-icon"><img class="fill" src="volcontroller/img/icon.png" alt=""></span><h3><a href="volcontroller/">VolController</a></h3><span class="soon">Coming soon</span></div>
+                    <p>Check, lock and warm up your Volvo from your phone, a widget or your watch, with a trip journal and alerts.</p>
+                    
+                </div>
+                <div class="stage"><div class="phone"><img src="volcontroller/img/car-light.jpg" alt="VolController showing a Volvo EX30 charging at 72 %" width="720" height="1559"></div></div>
+                <span class="glow"></span>
+            </article>
+            <article class="tile watch">
+                <div class="body">
+                    <div class="top"><span class="app-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4h-4z"/></svg></span><h3><a href="https://play.google.com/store/apps/details?id=com.jesusm.tmdb.kmp">WhatToWatch (TMDb)</a></h3></div>
+                    <p>Kotlin Multiplatform project helping to explore movies and TV shows using the TMDb API.</p>
+                    <a class="play" href="https://play.google.com/store/apps/details?id=com.jesusm.tmdb.kmp" target="_blank" rel="noopener noreferrer" aria-label="WhatToWatch on Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 2.5v19L21 12z"/></svg>Google Play</a>
+                </div>
+                <div class="stage"><div class="phone"><img src="whattowatch/img/genres.jpg" alt="WhatToWatch showing film genres to explore, such as action, comedy and science fiction" width="720" height="1283"></div></div>
+                <span class="glow"></span>
+            </article>
+        </div>
+    </section>
+
     <section class="experience">
         <h2 class="section-title">Professional experience</h2>
         <ul class="timeline">
@@ -240,13 +358,13 @@
             <li>
                 <article class="job">
                     <header><h3>Android Staff Engineer - Qonto</h3><span class="date">2024 - 2025</span></header>
-                    <p>Working on one of the best European B2B fintech companies, with a focus on tech leadership.</p>
+                    <p>Led the technical side of my team's work and contributed to cross-platform initiatives.</p>
                 </article>
             </li>
             <li>
                 <article class="job">
                     <header><h3>Android Senior Software Engineer - Qonto</h3><span class="date">2022 - 2024</span></header>
-                    <p>Working on one of the best European B2B fintech companies.</p>
+                    <p>Worked across a couple of teams at this European B2B fintech, improving different areas of the Android app.</p>
                 </article>
             </li>
             <li>
@@ -264,50 +382,19 @@
         </ul>
     </section>
 
-    <section class="apps">
-        <h2 class="section-title">My Personal Apps</h2>
-        <div class="apps-grid">
-            <a href="passesreader/" class="app-card">
-                <span class="app-icon"><img src="passesreader/img/icon-bg.png" alt=""><img src="passesreader/img/icon-fg.png" alt=""></span>
-                <span>
-                    <h3>Passes Reader <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></h3>
-                    <p>Open Apple Wallet passes (.pkpass) on Android, with reminders, a widget and backups.</p>
-                </span>
-            </a>
-            <a href="reposta/" class="app-card">
-                <span class="app-icon"><img src="reposta/img/icon.png" alt="" style="inset:0;width:100%;height:100%"></span>
-                <span>
-                    <h3>Reposta <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></h3>
-                    <p>Find the cheapest petrol station near you in Spain, with official prices, a price map and price drop alerts.</p>
-                </span>
-            </a>
-            <a href="outsize/" class="app-card">
-                <span class="app-icon"><img src="outsize/img/icon.png" alt="" style="inset:0;width:100%;height:100%"></span>
-                <span>
-                    <h3>Outsize <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></h3>
-                    <p>A quiz game in Spanish, from rivers to film stars. Two rivals, one tap: which is taller, longer, bigger or newer?</p>
-                </span>
-            </a>
-            <a href="volcontroller/" class="app-card">
-                <span class="app-icon"><img src="volcontroller/img/icon.png" alt="" style="inset:0;width:100%;height:100%"></span>
-                <span>
-                    <h3>VolController <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></h3>
-                    <p>Coming soon: check, lock and warm up your Volvo from your phone, a widget or your watch, with a trip journal and alerts.</p>
-                </span>
-            </a>
-            <a href="https://play.google.com/store/apps/details?id=com.jesusm.tmdb.kmp" target="_blank" rel="noopener noreferrer" class="app-card">
-                <span class="app-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4h-4z"/></svg></span>
-                <span>
-                    <h3>WhatToWatch (TMDb) <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></h3>
-                    <p>Kotlin Multiplatform project helping to explore movies and TV shows using the TMDb API.</p>
-                </span>
-            </a>
-        </div>
-    </section>
-
     <footer>
         © 2026 Jesús Manzano
     </footer>
 </main>
+<script>
+    // Card glow: track the cursor inside each tile.
+    document.querySelectorAll('.tile').forEach(function (tile) {
+        tile.addEventListener('pointermove', function (e) {
+            var r = tile.getBoundingClientRect();
+            tile.style.setProperty('--x', e.clientX - r.left + 'px');
+            tile.style.setProperty('--y', e.clientY - r.top + 'px');
+        });
+    });
+</script>
 </body>
 </html>
