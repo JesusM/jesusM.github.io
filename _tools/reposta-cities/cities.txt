@@ -1,0 +1,54 @@
+# Towns with a page: PROVINCE: town; town (as the ministry spells them).
+# Towns with 10+ public stations on 2026-12-31, plus Bilbao. Don't remove a town once its page is public.
+ALBACETE: Albacete; Villarrobledo; Hellín; Roda (La)
+ALICANTE: Alicante/Alacant; Elche/Elx; Orihuela; Torrevieja; San Vicente del Raspeig/Sant Vicent del Raspeig; Alcoy/Alcoi; Benidorm; Crevillent; Dénia
+ALMERÍA: Almería; Ejido (El); Níjar; Roquetas de Mar; Huércal-Overa
+ARABA/ÁLAVA: Vitoria-Gasteiz
+ASTURIAS: Gijón; Siero; Oviedo; Avilés
+ÁVILA: Ávila
+BADAJOZ: Badajoz; Mérida; Don Benito; Almendralejo; Villanueva de la Serena
+BALEARS (ILLES): Palma de Mallorca; Calvià; Manacor
+BARCELONA: Barcelona; Terrassa; Hospitalet de Llobregat (L'); Sabadell; Badalona; Manresa; Mataró; Granollers; Vic; Igualada; Rubí; Santa Perpètua de Mogoda; Montcada i Reixac; Cornellà de Llobregat; Vilanova i la Geltrú; Cerdanyola del Vallès; Gavà; Prat de Llobregat (El); Vilafranca del Penedès
+BIZKAIA: Bilbao
+BURGOS: Burgos; Aranda de Duero
+CÁCERES: Cáceres
+CÁDIZ: Jerez de la Frontera; Chiclana de la Frontera; Puerto de Santa María (El); Algeciras; Cádiz; Conil de la Frontera; San Roque; Sanlúcar de Barrameda; Arcos de la Frontera; San Fernando
+CANTABRIA: Santander; Torrelavega; Camargo
+CASTELLÓN / CASTELLÓ: Castellón de la Plana/Castelló de la Plana; Onda; Villarreal/Vila-real; Benicarló; Burriana; Vinaròs
+CEUTA: Ceuta
+CIUDAD REAL: Ciudad Real; Valdepeñas; Tomelloso; Alcázar de San Juan; Manzanares; Puertollano
+CÓRDOBA: Córdoba; Lucena; Carlota (La); Puente Genil
+CORUÑA (A): Coruña (A); Santiago de Compostela; Narón; Arteixo; Carballo
+CUENCA: Cuenca
+GIPUZKOA: Irun; Donostia-San Sebastián
+GIRONA: Jonquera (La); Girona; Figueres; Olot
+GRANADA: Granada; Motril; Albolote; Baza; Loja
+GUADALAJARA: Guadalajara
+HUELVA: Huelva; Cartaya; Lepe
+HUESCA: Huesca; Fraga
+JAÉN: Jaén; Andújar; Guarromán; Linares; Úbeda
+LEÓN: León; Ponferrada
+LLEIDA: Lleida
+LUGO: Lugo
+MADRID: Madrid; Alcorcón; Alcalá de Henares; Leganés; Torrejón de Ardoz; Fuenlabrada; Getafe; Móstoles; Alcobendas; Valdemoro; San Sebastián de los Reyes; Pinto; Arganda del Rey; Collado Villalba; Coslada; Parla; Rivas-Vaciamadrid; San Fernando de Henares; Colmenar Viejo; Majadahonda; Humanes de Madrid; Pozuelo de Alarcón; Rozas de Madrid (Las)
+MÁLAGA: Málaga; Marbella; Antequera; Estepona; Vélez-Málaga; Benalmádena; Mijas; Fuengirola; Ronda; Torremolinos
+MELILLA: Melilla
+MURCIA: Murcia; Cartagena; Lorca; Molina de Segura; Torre-Pacheco; Mazarrón; San Javier; Alcantarilla; Caravaca de la Cruz; Totana; Águilas; Alhama de Murcia
+NAVARRA: Tudela; Pamplona/Iruña
+OURENSE: Ourense
+PALENCIA: Palencia
+PALMAS (LAS): Palmas de Gran Canaria (Las); Telde; Arrecife; Agüimes; Ingenio; Puerto del Rosario; San Bartolomé de Tirajana; Arucas; Santa Lucía de Tirajana
+PONTEVEDRA: Vigo; Pontevedra; Lalín; Mos; Porriño (O)
+RIOJA (LA): Logroño; Calahorra
+SALAMANCA: Salamanca
+SANTA CRUZ DE TENERIFE: Santa Cruz de Tenerife; San Cristóbal de La Laguna; Arona; Adeje; Realejos (Los); Granadilla de Abona; Orotava (La); San Miguel de Abona
+SEGOVIA: Segovia
+SEVILLA: Sevilla; Alcalá de Guadaíra; Dos Hermanas; Écija; Utrera; Carmona; Rinconada (La)
+SORIA: Soria
+TARRAGONA: Tarragona; Reus; Amposta; Valls
+TERUEL: Teruel
+TOLEDO: Talavera de la Reina; Toledo; Seseña
+VALENCIA / VALÈNCIA: Valencia; Sagunto/Sagunt; Paterna; Riba-roja de Túria; Gandia; Torrent; Alzira; Quart de Poblet; Requena; Ontinyent; Pobla de Vallbona (la); Sueca
+VALLADOLID: Valladolid
+ZAMORA: Zamora; Benavente
+ZARAGOZA: Zaragoza
