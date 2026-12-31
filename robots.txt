@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://jesusm.github.io/sitemap.xml
+Sitemap: https://jesusm.github.io/reposta/gasolineras/sitemap.xml

@@ -129,6 +129,11 @@ CSS = """
         .faq details p { margin: 0.75rem 0 0; color: var(--muted); }
         .faq a { color: var(--accent); }
 
+        .cities { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.6rem; }
+        .cities a { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 0.55rem 1.1rem; text-decoration: none; font-weight: 700; }
+        .cities a:hover { border-color: var(--accent); }
+        .cities a.all { background: var(--accent-soft); color: var(--accent); }
+
         .languages { display: flex; justify-content: center; gap: 1rem; margin: 0 0 1rem; font-size: 0.85rem; }
         .languages a { color: var(--muted); text-decoration: none; }
         .languages a:hover, .languages a[aria-current] { color: var(--accent); }
@@ -187,6 +192,23 @@ def page(lang, t, path, alt_path, alt_lang, alt_name, prefix):
                     <summary>{q["q"]}</summary>
                     <p>{q["a"]}</p>
                 </details>''' for q in t["faq"])
+    cities = ""
+    if "cities" in t:  # the town pages (_tools/reposta-cities) are only in Spanish
+        links = "\n".join(f'                <a href="/reposta/gasolineras/{slug}/">{name}</a>' for slug, name in t["cities"].items())
+        cities = f'''    <section id="ciudades">
+        <div class="container">
+            <div class="section-title">
+                <h2>{t["cities_title"]}</h2>
+                <p>{t["cities_sub"]}</p>
+            </div>
+            <div class="cities">
+{links}
+                <a class="all" href="/reposta/gasolineras/">{t["cities_all"]}</a>
+            </div>
+        </div>
+    </section>
+
+'''
     ld = {
         "@context": "https://schema.org", "@type": "MobileApplication",
         "name": "Reposta", "alternateName": t["store_title"], "description": t["description"],
@@ -300,7 +322,7 @@ def page(lang, t, path, alt_path, alt_lang, alt_name, prefix):
         </div>
     </section>
 
-    <section id="faq">
+{cities}    <section id="faq">
         <div class="container">
             <div class="section-title"><h2>{t["faq_title"]}</h2></div>
             <div class="faq">

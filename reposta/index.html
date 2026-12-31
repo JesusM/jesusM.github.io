@@ -167,6 +167,11 @@
         .faq details p { margin: 0.75rem 0 0; color: var(--muted); }
         .faq a { color: var(--accent); }
 
+        .cities { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.6rem; }
+        .cities a { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 0.55rem 1.1rem; text-decoration: none; font-weight: 700; }
+        .cities a:hover { border-color: var(--accent); }
+        .cities a.all { background: var(--accent-soft); color: var(--accent); }
+
         .languages { display: flex; justify-content: center; gap: 1rem; margin: 0 0 1rem; font-size: 0.85rem; }
         .languages a { color: var(--muted); text-decoration: none; }
         .languages a:hover, .languages a[aria-current] { color: var(--accent); }
@@ -320,6 +325,32 @@
                     <h3>Ve a la más barata</h3>
                     <p>Mira la mejor opción cerca de ti y llega en un toque con tu app de mapas.</p>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="ciudades">
+        <div class="container">
+            <div class="section-title">
+                <h2>Precios de hoy en tu ciudad</h2>
+                <p>Las gasolineras más baratas de cada ciudad, actualizadas cada día.</p>
+            </div>
+            <div class="cities">
+                <a href="/reposta/gasolineras/madrid/">Madrid</a>
+                <a href="/reposta/gasolineras/barcelona/">Barcelona</a>
+                <a href="/reposta/gasolineras/valencia/">Valencia</a>
+                <a href="/reposta/gasolineras/sevilla/">Sevilla</a>
+                <a href="/reposta/gasolineras/zaragoza/">Zaragoza</a>
+                <a href="/reposta/gasolineras/malaga/">Málaga</a>
+                <a href="/reposta/gasolineras/murcia/">Murcia</a>
+                <a href="/reposta/gasolineras/palma-de-mallorca/">Palma de Mallorca</a>
+                <a href="/reposta/gasolineras/las-palmas-de-gran-canaria/">Las Palmas</a>
+                <a href="/reposta/gasolineras/bilbao/">Bilbao</a>
+                <a href="/reposta/gasolineras/alicante/">Alicante</a>
+                <a href="/reposta/gasolineras/cordoba/">Córdoba</a>
+                <a href="/reposta/gasolineras/valladolid/">Valladolid</a>
+                <a href="/reposta/gasolineras/getafe/">Getafe</a>
+                <a class="all" href="/reposta/gasolineras/">Todas las ciudades</a>
             </div>
         </div>
     </section>

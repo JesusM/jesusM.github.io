@@ -38,6 +38,10 @@
     {"title": "Elige tu combustible", "text": "Gasolina, diésel, GLP o GNC. La app se acuerda para la próxima vez."},
     {"title": "Ve a la más barata", "text": "Mira la mejor opción cerca de ti y llega en un toque con tu app de mapas."}
   ],
+  "cities_title": "Precios de hoy en tu ciudad",
+  "cities_sub": "Las gasolineras más baratas de cada ciudad, actualizadas cada día.",
+  "cities_all": "Todas las ciudades",
+  "cities": {"madrid": "Madrid", "barcelona": "Barcelona", "valencia": "Valencia", "sevilla": "Sevilla", "zaragoza": "Zaragoza", "malaga": "Málaga", "murcia": "Murcia", "palma-de-mallorca": "Palma de Mallorca", "las-palmas-de-gran-canaria": "Las Palmas", "bilbao": "Bilbao", "alicante": "Alicante", "cordoba": "Córdoba", "valladolid": "Valladolid", "getafe": "Getafe"},
   "faq_title": "Preguntas",
   "faq": [
     {"q": "¿Cómo encuentro la gasolinera más barata cerca de mí?", "a": "Abre Reposta y elige tu combustible. El mapa y la lista muestran el precio en las gasolineras de tu zona, y la app te propone la mejor opción. También puedes buscar otra ciudad o dirección, por ejemplo antes de un viaje."},
