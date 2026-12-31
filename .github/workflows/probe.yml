@@ -1,0 +1,16 @@
+name: Probe price feed
+on:
+  push:
+    branches: [claude/project-thread-x8tlj6]
+permissions: {}
+jobs:
+  probe:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, macos-latest]}}
+    steps:
+      - shell: bash
+        run: |
+          B=ServiciosRESTCarburantes/PreciosCarburantes
+          for u in https://energia.serviciosmin.gob.es/$B/EstacionesTerrestres/FiltroProvincia/28 https://energia.serviciosmin.gob.es/$B/EstacionesTerrestresHist/FiltroProvincia/30-12-2026/28 https://sedeaplicaciones.minetur.gob.es/$B/EstacionesTerrestres/FiltroProvincia/28 https://geoportalgasolineras.es/geoportal-instalaciones/DescargarFicheros https://api.precioil.es/estaciones/provincia/28 https://api.preciosgasolina.es/ ; do
+            echo "== $u"; curl -sS -m 40 -A "Mozilla/5.0" -H 'Accept: application/json' -o o -w '%{http_code} %{size_download} %{time_total}\n' "$u" || true; head -c 300 o || true; echo; rm -f o; done
