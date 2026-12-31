@@ -1,0 +1,61 @@
+{
+  "title": "Tazario · Guía y diario de café",
+  "store_title": "Tazario: guía y diario de café",
+  "description": "Descubre de dónde viene tu café y lleva un diario de cada taza: origen, proceso, tueste, método y sabores, con un resumen de tu mes y de tu año. Muy pronto en Android.",
+  "og_locale": "es_ES",
+  "og_title": "Tazario · ¿Qué hay en tu taza?",
+  "by": "por Jesús Manzano",
+  "eyebrow": "Muy pronto · Android",
+  "h1": "¿Qué hay en <span>tu taza?</span>",
+  "lead": "Tazario te explica el café que tomas, <strong>de la planta al tueste</strong>, y guarda un diario de cada taza para que veas cuáles te gustan más.",
+  "play_small": "Disponible en",
+  "soon_small": "Muy pronto en",
+  "see_more": "Mira lo que hace",
+  "catalog": [
+    {"art": "variety", "title": "Variedades", "text": "La planta"},
+    {"art": "origin", "title": "Orígenes", "text": "La tierra"},
+    {"art": "process", "title": "Procesos", "text": "De fruta a grano"},
+    {"art": "roast", "title": "Tuestes", "text": "El fuego"}
+  ],
+  "features_title": "Aprende de café y recuerda los tuyos",
+  "features_sub": "Una guía para leer y un diario para rellenar, en español y en inglés.",
+  "features": [
+    {"icon": "search", "title": "Una guía en fichas cortas", "text": "Qué es un Geisha, a qué altura crece el café en Etiopía, qué significa lavado. Busca por origen, variedad o sabor. Cada ficha dice sus fuentes."},
+    {"icon": "edit", "title": "Anota un café", "text": "Elige el origen, el proceso, el método y el tueste, y a qué sabía. Si quieres, añade una puntuación, el precio o una nota."},
+    {"icon": "calendar", "title": "Tus días en orden", "text": "Todos tus cafés en una cronología, día a día. Edita o borra cualquiera cuando quieras."},
+    {"icon": "chart", "title": "Resumen del mes y del año", "text": "Cuántos cafés has tomado, tus orígenes favoritos, tu método habitual y los sabores que más se repiten."},
+    {"icon": "share", "title": "Comparte tu resumen", "text": "Envía tu mes o tu año a quien quieras. Lo que has gastado nunca se incluye."},
+    {"icon": "lock", "title": "Solo en tu móvil", "text": "Sin registro ni cuentas. El diario se guarda en tu móvil y la app funciona sin conexión."}
+  ],
+  "flavours_title": "¿A qué sabía?",
+  "flavours_sub": "Marca los sabores de cada café y descubre a qué sabe tu mes.",
+  "flavours": [
+    {"name": "Floral", "bg": "#e8c7da", "ink": "#1e1a17"},
+    {"name": "Cítrico", "bg": "#f2d14e", "ink": "#1e1a17"},
+    {"name": "Afrutado", "bg": "#a83a6b", "ink": "#ffffff"},
+    {"name": "Chocolate", "bg": "#5b3020", "ink": "#ffffff"},
+    {"name": "Caramelo", "bg": "#d08a35", "ink": "#1e1a17"},
+    {"name": "Frutos secos", "bg": "#c9b48c", "ink": "#1e1a17"},
+    {"name": "Especiado", "bg": "#7a4b8c", "ink": "#ffffff"},
+    {"name": "Miel", "bg": "#e3a92b", "ink": "#1e1a17"}
+  ],
+  "steps_title": "Cómo funciona",
+  "steps": [
+    {"title": "Búscalo", "text": "Encuentra el origen o la variedad de tu bolsa de café y lee su ficha."},
+    {"title": "Anótalo", "text": "Apunta cómo lo has preparado y a qué sabía. Rellena solo lo que sepas."},
+    {"title": "Mira atrás", "text": "Descubre a qué saben tu mes y tu año."}
+  ],
+  "faq_title": "Preguntas",
+  "faq": [
+    {"q": "¿Cuándo sale?", "a": "Tazario está ahora en pruebas y llegará a Google Play. El enlace aparecerá en esta página."},
+    {"q": "¿Hace falta saber de café?", "a": "No. Las fichas empiezan por lo básico, y en el diario puedes dejar en blanco lo que no sepas."},
+    {"q": "¿Qué pasa con mi diario?", "a": "Se guarda en tu móvil y la app no lo envía a ningún sitio. Si tu móvil hace sus propias copias de seguridad, el diario puede ir en ellas. Lee la <a href=\"/tazario/privacy/\">política de privacidad</a>."},
+    {"q": "¿Y en iPhone?", "a": "La app está hecha para los dos, pero las pruebas han empezado en Android."}
+  ],
+  "banner_title": "Muy pronto",
+  "banner_text": "Tazario está en pruebas. Llegará a Google Play.",
+  "portfolio": "Portfolio",
+  "privacy": "Política de privacidad",
+  "languages": "Idiomas",
+  "legal": "Google Play es una marca de Google LLC."
+}

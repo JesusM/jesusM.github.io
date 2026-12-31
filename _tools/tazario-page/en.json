@@ -1,0 +1,61 @@
+{
+  "title": "Tazario · A coffee guide and journal",
+  "store_title": "Tazario: coffee guide and journal",
+  "description": "Learn where your coffee comes from and keep a journal of every cup: origin, process, roast, brewing method and flavours, with a recap of your month and your year. Coming soon to Android.",
+  "og_locale": "en_GB",
+  "og_title": "Tazario · What's in your cup?",
+  "by": "by Jesús Manzano",
+  "eyebrow": "Coming soon · Android",
+  "h1": "What’s in <span>your cup?</span>",
+  "lead": "Tazario explains the coffee you drink, <strong>from the plant to the roast</strong>, and keeps a journal of every cup so you can see what you like best.",
+  "play_small": "Get it on",
+  "soon_small": "Coming soon to",
+  "see_more": "See what it does",
+  "catalog": [
+    {"art": "variety", "title": "Varieties", "text": "The plant"},
+    {"art": "origin", "title": "Origins", "text": "The land"},
+    {"art": "process", "title": "Processes", "text": "From fruit to bean"},
+    {"art": "roast", "title": "Roasts", "text": "The fire"}
+  ],
+  "features_title": "Learn about coffee, remember yours",
+  "features_sub": "A guide to read and a journal to fill in, in English and Spanish.",
+  "features": [
+    {"icon": "search", "title": "A guide in short cards", "text": "What a Geisha is, how high coffee grows in Ethiopia, what washed means. Search by origin, variety or flavour. Every card names its sources."},
+    {"icon": "edit", "title": "Log a coffee", "text": "Pick the origin, process, method and roast, and what it tasted like. Add a rating, a price or a note if you want to."},
+    {"icon": "calendar", "title": "Your days in order", "text": "Every coffee on a timeline, day by day. Edit or delete any of them whenever you like."},
+    {"icon": "chart", "title": "Month and year recaps", "text": "How many coffees you had, your top origins, your usual method and the flavours that come up most."},
+    {"icon": "share", "title": "Share your recap", "text": "Send your month or your year to a friend. What you spent is never included."},
+    {"icon": "lock", "title": "Only on your phone", "text": "No sign-up and no accounts. Your journal is stored on your phone, and the app works without a connection."}
+  ],
+  "flavours_title": "What did it taste like?",
+  "flavours_sub": "Tag each coffee with its flavours and see what your month tastes like.",
+  "flavours": [
+    {"name": "Floral", "bg": "#e8c7da", "ink": "#1e1a17"},
+    {"name": "Citrus", "bg": "#f2d14e", "ink": "#1e1a17"},
+    {"name": "Fruity", "bg": "#a83a6b", "ink": "#ffffff"},
+    {"name": "Chocolate", "bg": "#5b3020", "ink": "#ffffff"},
+    {"name": "Caramel", "bg": "#d08a35", "ink": "#1e1a17"},
+    {"name": "Nutty", "bg": "#c9b48c", "ink": "#1e1a17"},
+    {"name": "Spicy", "bg": "#7a4b8c", "ink": "#ffffff"},
+    {"name": "Honey", "bg": "#e3a92b", "ink": "#1e1a17"}
+  ],
+  "steps_title": "How it works",
+  "steps": [
+    {"title": "Look it up", "text": "Find the origin or the variety on your bag of coffee and read its card."},
+    {"title": "Log it", "text": "Note how you brewed it and what it tasted like. Only fill in what you know."},
+    {"title": "Look back", "text": "See what your month and your year taste like."}
+  ],
+  "faq_title": "Questions",
+  "faq": [
+    {"q": "When will it be out?", "a": "Tazario is in testing now and will come to Google Play. Check back here for the link."},
+    {"q": "Do I need to know about coffee?", "a": "No. The cards start from the basics, and in the journal you can leave blank anything you don’t know."},
+    {"q": "What happens to my journal?", "a": "It’s stored on your phone and the app doesn’t send it anywhere. If your phone makes its own backups, the journal can be part of them. Read the <a href=\"/tazario/privacy/#en\">privacy policy</a>."},
+    {"q": "What about iPhone?", "a": "The app is built for both, but testing has started on Android."}
+  ],
+  "banner_title": "Coming soon",
+  "banner_text": "Tazario is in testing. It will be on Google Play.",
+  "portfolio": "Portfolio",
+  "privacy": "Privacy policy",
+  "languages": "Languages",
+  "legal": "Google Play is a trademark of Google LLC."
+}
