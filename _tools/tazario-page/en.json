@@ -11,12 +11,6 @@
   "play_small": "Get it on",
   "soon_small": "Coming soon to",
   "see_more": "See what it does",
-  "catalog": [
-    {"art": "variety", "title": "Varieties", "text": "The plant"},
-    {"art": "origin", "title": "Origins", "text": "The land"},
-    {"art": "process", "title": "Processes", "text": "From fruit to bean"},
-    {"art": "roast", "title": "Roasts", "text": "The fire"}
-  ],
   "features_title": "Learn about coffee, remember yours",
   "features_sub": "A guide to read and a journal to fill in, in English and Spanish.",
   "features": [
@@ -26,6 +20,13 @@
     {"icon": "chart", "title": "Month and year recaps", "text": "How many coffees you had, your top origins, your usual method and the flavours that come up most."},
     {"icon": "share", "title": "Share your recap", "text": "Send your month or your year to a friend. What you spent is never included."},
     {"icon": "lock", "title": "Only on your phone", "text": "No sign-up and no accounts. Your journal is stored on your phone, and the app works without a connection."}
+  ],
+  "screens_title": "Three screens to start with",
+  "screens_sub": "The app is in English and Spanish. These screenshots are in Spanish.",
+  "screens": [
+    {"img": "discover", "caption": "Discover", "alt": "Tazario’s Discover screen in Spanish: a search box and four illustrated parts, varieties, origins, processes and roasts"},
+    {"img": "origins", "caption": "Origins on a map", "alt": "Map of the Americas with the coffee-growing countries in red and the typical flavours of Mexico, Costa Rica, Panama, Colombia and Peru"},
+    {"img": "journal", "caption": "Your journal", "alt": "The journal in Spanish: the days of the week and today’s coffee, a natural espresso rated 3 out of 5"}
   ],
   "flavours_title": "What did it taste like?",
   "flavours_sub": "Tag each coffee with its flavours and see what your month tastes like.",

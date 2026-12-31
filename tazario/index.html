@@ -30,6 +30,11 @@
     "applicationCategory": "LifestyleApplication",
     "url": "https://jesusm.github.io/tazario/",
     "image": "https://jesusm.github.io/tazario/img/icon-512.png",
+    "screenshot": [
+        "https://jesusm.github.io/tazario/img/discover.jpg",
+        "https://jesusm.github.io/tazario/img/origins.jpg",
+        "https://jesusm.github.io/tazario/img/journal.jpg"
+    ],
     "inLanguage": [
         "en",
         "es"
@@ -111,13 +116,7 @@
         .cta .secondary { color: var(--muted); font-weight: 700; text-decoration: none; }
         .cta .secondary:hover { color: var(--accent); }
         .hero-art { position: relative; display: flex; justify-content: center; }
-        /* The four parts of the catalog, as the app draws them. */
-        .catalog { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; width: min(440px, 100%); text-align: left; }
-        .part { display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; border-radius: 24px; padding: 1.1rem 1.1rem 1.2rem; color: #fff; }
-        .part svg { display: block; width: 100%; height: auto; }
-        .part strong { display: block; font-size: 1.3rem; font-weight: 800; line-height: 1.1; }
-        .part.variety { background: #2b5a38; } .part.origin { background: #a8222b; } .part.roast { background: #472717; }
-        .part.process { background: #e3a92b; color: #1e1a17; }
+        .phone { width: min(300px, 80%); transform: rotate(3deg); }
 
         section { padding: 4rem 0; }
         .section-title { text-align: center; margin-bottom: 2.5rem; }
@@ -131,6 +130,33 @@
         .feature .icon svg { width: 26px; height: 26px; }
         .feature h3 { font-size: 1.15rem; margin-bottom: 0.4rem; }
         .feature p { margin: 0; color: var(--muted); font-size: 0.97rem; }
+
+        .screens { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+        .screens figure { margin: 0; width: min(230px, 100%); text-align: center; }
+        /* Phone frame around screenshots: bezel, punch-hole camera and side keys (as on the Passes Reader page) */
+        .device {
+            position: relative; display: block; padding: 3.5%;
+            border-radius: 13% / 7%;
+            background: linear-gradient(145deg, #3a3b45, #101014 45%, #24252c);
+            box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.14), inset 0 0 0 3px #08080a, var(--shadow);
+        }
+        .device img {
+            display: block; width: 100%; height: auto; border-radius: 9.5% / 5.2%;
+            /* status bar strip in the screenshot's own top colour, where the camera sits */
+            padding-top: 8%; background: var(--bar, #f7f7f5);
+        }
+        .device::after {
+            content: ""; position: absolute; top: 3.1%; left: 50%;
+            width: 4.2%; aspect-ratio: 1; transform: translateX(-50%);
+            border-radius: 50%; background: #0b0b0e; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.08);
+        }
+        .device::before {
+            content: ""; position: absolute; right: -1.2%; top: 20%;
+            width: 1.4%; height: 22%; border-radius: 0 3px 3px 0;
+            /* power key, gap, volume rocker */
+            background: linear-gradient(#2a2b32 0 30%, transparent 30% 42%, #2a2b32 42% 100%);
+        }
+        .screens figcaption { margin-top: 0.75rem; color: var(--muted); font-size: 0.95rem; font-weight: 700; }
 
         .flavours { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem; list-style: none; margin: 0; padding: 0; }
         .flavours li { padding: 0.6rem 1.2rem; border-radius: 999px; font-weight: 700; font-size: 1.1rem; }
@@ -167,6 +193,7 @@
         .legal { text-align: center; color: var(--muted); font-size: 0.75rem; margin: 0 0 2rem; padding: 0 1rem; }
 
         @media (max-width: 860px) {
+            .phone { transform: none; }
             .hero { padding-top: 1.5rem; }
             .hero .container { grid-template-columns: 1fr; text-align: center; }
             .hero p.lead { margin-left: auto; margin-right: auto; }
@@ -204,24 +231,7 @@
                 </div>
             </div>
             <div class="hero-art">
-                <div class="catalog">
-                <div class="part variety">
-                    <svg viewBox="0 0 171 110" aria-hidden="true"><path d="M20 100C60 90 110 60 160 8" fill="none" stroke="#17351f" stroke-width="5" stroke-linecap="round"/><path d="M62 82C40 52 48 26 70 8C92 34 88 62 62 82Z" fill="#7fb069"/><path d="M108 54C124 80 146 84 168 76C160 50 136 42 108 54Z" fill="#5c9450"/><circle cx="86" cy="80" r="15" fill="#d93a3f"/><circle cx="112" cy="84" r="13" fill="#b3262e"/><circle cx="98" cy="60" r="12" fill="#e8694a"/></svg>
-                    <span><strong>Varieties</strong>The plant</span>
-                </div>
-                <div class="part origin">
-                    <svg viewBox="0 0 171 110" aria-hidden="true"><circle cx="126" cy="30" r="17" fill="#f2c14e"/><path d="M0 110L52 34L88 82L114 54L171 110Z" fill="#6f1219"/><path d="M52 34L70 58L54 66L40 52Z" fill="#f3d9cf"/></svg>
-                    <span><strong>Origins</strong>The land</span>
-                </div>
-                <div class="part process">
-                    <svg viewBox="0 0 171 110" aria-hidden="true"><ellipse cx="86" cy="60" rx="52" ry="46" fill="#b3262e"/><ellipse cx="86" cy="60" rx="40" ry="35" fill="#f6d98b"/><ellipse cx="86" cy="60" rx="31" ry="26" fill="#fff6dd"/><g transform="translate(86 60) rotate(-18)"><ellipse rx="24" ry="16.32" fill="#8fa37a"/><path d="M-22.56 0C-8.4 -10.08 8.4 10.08 22.56 0" fill="none" stroke="#50633f" stroke-width="2.4" stroke-linecap="round"/></g></svg>
-                    <span><strong>Processes</strong>From fruit to bean</span>
-                </div>
-                <div class="part roast">
-                    <svg viewBox="0 0 171 110" aria-hidden="true"><g transform="translate(30 74) rotate(-35)"><ellipse rx="24" ry="16.32" fill="#c68a4e"/><path d="M-22.56 0C-8.4 -10.08 8.4 10.08 22.56 0" fill="none" stroke="#7e4f24" stroke-width="2.4" stroke-linecap="round"/></g><g transform="translate(68 56) rotate(-35)"><ellipse rx="24" ry="16.32" fill="#9a5b2e"/><path d="M-22.56 0C-8.4 -10.08 8.4 10.08 22.56 0" fill="none" stroke="#5a3013" stroke-width="2.4" stroke-linecap="round"/></g><g transform="translate(106 40) rotate(-35)"><ellipse rx="24" ry="16.32" fill="#7a431f"/><path d="M-22.56 0C-8.4 -10.08 8.4 10.08 22.56 0" fill="none" stroke="#4a2a1b" stroke-width="2.4" stroke-linecap="round"/></g><g transform="translate(144 24) rotate(-35)"><ellipse rx="22" ry="14.96" fill="#1c0f09"/><path d="M-20.68 0C-7.7 -9.24 7.7 9.24 20.68 0" fill="none" stroke="#7a5136" stroke-width="2.2" stroke-linecap="round"/></g></svg>
-                    <span><strong>Roasts</strong>The fire</span>
-                </div>
-                </div>
+                <span class="device phone"><img src="img/discover.jpg" style="--bar: #e6ebdf" alt="Tazario’s Discover screen in Spanish: a search box and four illustrated parts, varieties, origins, processes and roasts" width="720" height="1501"></span>
             </div>
         </div>
     </section>
@@ -263,6 +273,29 @@
                     <h3>Only on your phone</h3>
                     <p>No sign-up and no accounts. Your journal is stored on your phone, and the app works without a connection.</p>
                 </article>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="section-title">
+                <h2>Three screens to start with</h2>
+                <p>The app is in English and Spanish. These screenshots are in Spanish.</p>
+            </div>
+            <div class="screens">
+                <figure>
+                    <span class="device"><img src="img/discover.jpg" style="--bar: #e6ebdf" alt="Tazario’s Discover screen in Spanish: a search box and four illustrated parts, varieties, origins, processes and roasts" width="720" height="1501" loading="lazy"></span>
+                    <figcaption>Discover</figcaption>
+                </figure>
+                <figure>
+                    <span class="device"><img src="img/origins.jpg" style="--bar: #a8222b" alt="Map of the Americas with the coffee-growing countries in red and the typical flavours of Mexico, Costa Rica, Panama, Colombia and Peru" width="720" height="1501" loading="lazy"></span>
+                    <figcaption>Origins on a map</figcaption>
+                </figure>
+                <figure>
+                    <span class="device"><img src="img/journal.jpg" style="--bar: #e6ebdf" alt="The journal in Spanish: the days of the week and today’s coffee, a natural espresso rated 3 out of 5" width="720" height="1501" loading="lazy"></span>
+                    <figcaption>Your journal</figcaption>
+                </figure>
             </div>
         </div>
     </section>
