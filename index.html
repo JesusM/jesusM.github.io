@@ -240,9 +240,9 @@
         .passes .stage { height: 380px; background: var(--gradient); }
         .passes .phone + .phone { margin-top: 2.75rem; }
 
-        /* Same wide tile, with the app's own drawings instead of phones */
-        .tazario .stage { height: auto; margin: 0; padding: 1.5rem; background: #e6ebdf; display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
-        .tazario .stage svg { display: block; width: 100%; height: auto; border-radius: 18px; }
+        /* These screenshots are cropped below the status bar: a strip in the screen's own colour stands in for it */
+        .tazario .stage { background: #2b5a38; }
+        .tazario .phone img { padding-top: 9%; background: var(--bar, #e6ebdf); }
 
         /* Glow that follows the cursor (mouse only) */
         .glow { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .3s;
@@ -260,7 +260,6 @@
             .bento, .passes { grid-template-columns: minmax(0, 1fr); }
             .passes .body { padding: 1.4rem; } .passes h3 { font-size: 1.35rem; }
             .passes .stage { height: 300px; } .passes .phone { width: 160px; border-radius: 26px; } .passes .phone img { border-radius: 19px; }
-            .tazario .stage { height: auto; }
         }
         @media (prefers-reduced-motion: reduce) { .beam { display: none; } .tile, .phone, .glow { transition: none; } .tile:hover, .tile:hover .phone { transform: none; } }
 
@@ -353,7 +352,7 @@
                     <div class="top"><span class="app-icon"><img class="fill" src="tazario/img/icon.png" alt=""></span><h3><a href="tazario/">Tazario</a></h3><span class="soon">Coming soon</span></div>
                     <p>A coffee guide and journal: learn where your coffee comes from, log every cup and see what your month tastes like.</p>
                 </div>
-                <div class="stage"><svg viewBox="-16 -20 203 150" style="background: #2b5a38" aria-hidden="true"><path d="M20 100C60 90 110 60 160 8" fill="none" stroke="#17351f" stroke-width="5" stroke-linecap="round"/><path d="M62 82C40 52 48 26 70 8C92 34 88 62 62 82Z" fill="#7fb069"/><path d="M108 54C124 80 146 84 168 76C160 50 136 42 108 54Z" fill="#5c9450"/><circle cx="86" cy="80" r="15" fill="#d93a3f"/><circle cx="112" cy="84" r="13" fill="#b3262e"/><circle cx="98" cy="60" r="12" fill="#e8694a"/></svg><svg viewBox="-16 -20 203 150" style="background: #a8222b" aria-hidden="true"><circle cx="126" cy="30" r="17" fill="#f2c14e"/><path d="M0 110L52 34L88 82L114 54L171 110Z" fill="#6f1219"/><path d="M52 34L70 58L54 66L40 52Z" fill="#f3d9cf"/></svg><svg viewBox="-16 -20 203 150" style="background: #e3a92b" aria-hidden="true"><ellipse cx="86" cy="60" rx="52" ry="46" fill="#b3262e"/><ellipse cx="86" cy="60" rx="40" ry="35" fill="#f6d98b"/><ellipse cx="86" cy="60" rx="31" ry="26" fill="#fff6dd"/><g transform="translate(86 60) rotate(-18)"><ellipse rx="24" ry="16.32" fill="#8fa37a"/><path d="M-22.56 0C-8.4 -10.08 8.4 10.08 22.56 0" fill="none" stroke="#50633f" stroke-width="2.4" stroke-linecap="round"/></g></svg><svg viewBox="-16 -20 203 150" style="background: #472717" aria-hidden="true"><g transform="translate(30 74) rotate(-35)"><ellipse rx="24" ry="16.32" fill="#c68a4e"/><path d="M-22.56 0C-8.4 -10.08 8.4 10.08 22.56 0" fill="none" stroke="#7e4f24" stroke-width="2.4" stroke-linecap="round"/></g><g transform="translate(68 56) rotate(-35)"><ellipse rx="24" ry="16.32" fill="#9a5b2e"/><path d="M-22.56 0C-8.4 -10.08 8.4 10.08 22.56 0" fill="none" stroke="#5a3013" stroke-width="2.4" stroke-linecap="round"/></g><g transform="translate(106 40) rotate(-35)"><ellipse rx="24" ry="16.32" fill="#7a431f"/><path d="M-22.56 0C-8.4 -10.08 8.4 10.08 22.56 0" fill="none" stroke="#4a2a1b" stroke-width="2.4" stroke-linecap="round"/></g><g transform="translate(144 24) rotate(-35)"><ellipse rx="22" ry="14.96" fill="#1c0f09"/><path d="M-20.68 0C-7.7 -9.24 7.7 9.24 20.68 0" fill="none" stroke="#7a5136" stroke-width="2.2" stroke-linecap="round"/></g></svg></div>
+                <div class="stage"><div class="phone"><img src="tazario/img/discover.jpg" alt="Tazario's Discover screen in Spanish, with varieties, origins, processes and roasts" width="720" height="1501"></div><div class="phone"><img src="tazario/img/origins.jpg" style="--bar: #a8222b" alt="Map of the coffee origins of the Americas with their typical flavours" width="720" height="1501"></div></div>
                 <span class="glow"></span>
             </article>
         </div>

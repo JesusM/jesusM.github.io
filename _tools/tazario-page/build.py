@@ -23,17 +23,8 @@ ICONS = {
     "lock": "M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z",
 }
 
-def bean(x, y, r, angle, fill, crease):
-    return (f'<g transform="translate({x} {y}) rotate({angle})"><ellipse rx="{r}" ry="{r * .68:g}" fill="{fill}"/>'
-            f'<path d="M{-r * .94:g} 0C{-r * .35:g} {-r * .42:g} {r * .35:g} {r * .42:g} {r * .94:g} 0" fill="none" stroke="{crease}" stroke-width="{max(2, r * .1):g}" stroke-linecap="round"/></g>')
-
-# The app's own illustration for each part of the catalog, from CardArt in its ui/Art.kt.
-ART = {
-    "variety": '<path d="M20 100C60 90 110 60 160 8" fill="none" stroke="#17351f" stroke-width="5" stroke-linecap="round"/><path d="M62 82C40 52 48 26 70 8C92 34 88 62 62 82Z" fill="#7fb069"/><path d="M108 54C124 80 146 84 168 76C160 50 136 42 108 54Z" fill="#5c9450"/><circle cx="86" cy="80" r="15" fill="#d93a3f"/><circle cx="112" cy="84" r="13" fill="#b3262e"/><circle cx="98" cy="60" r="12" fill="#e8694a"/>',
-    "origin": '<circle cx="126" cy="30" r="17" fill="#f2c14e"/><path d="M0 110L52 34L88 82L114 54L171 110Z" fill="#6f1219"/><path d="M52 34L70 58L54 66L40 52Z" fill="#f3d9cf"/>',
-    "process": '<ellipse cx="86" cy="60" rx="52" ry="46" fill="#b3262e"/><ellipse cx="86" cy="60" rx="40" ry="35" fill="#f6d98b"/><ellipse cx="86" cy="60" rx="31" ry="26" fill="#fff6dd"/>' + bean(86, 60, 24, -18, "#8fa37a", "#50633f"),
-    "roast": bean(30, 74, 24, -35, "#c68a4e", "#7e4f24") + bean(68, 56, 24, -35, "#9a5b2e", "#5a3013") + bean(106, 40, 24, -35, "#7a431f", "#4a2a1b") + bean(144, 24, 22, -35, "#1c0f09", "#7a5136"),
-}
+# The screenshots are cropped below the empty status bar. This colour fills that strip in the phone frame.
+BAR = {"discover": "#e6ebdf", "origins": "#a8222b", "journal": "#e6ebdf"}
 PLAY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3.5v17a1 1 0 0 0 1.5.86l14.2-8.5a1 1 0 0 0 0-1.72L5.5 2.64A1 1 0 0 0 4 3.5z"/></svg>'
 
 CSS = """
@@ -97,13 +88,7 @@ CSS = """
         .cta .secondary { color: var(--muted); font-weight: 700; text-decoration: none; }
         .cta .secondary:hover { color: var(--accent); }
         .hero-art { position: relative; display: flex; justify-content: center; }
-        /* The four parts of the catalog, as the app draws them. */
-        .catalog { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; width: min(440px, 100%); text-align: left; }
-        .part { display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; border-radius: 24px; padding: 1.1rem 1.1rem 1.2rem; color: #fff; }
-        .part svg { display: block; width: 100%; height: auto; }
-        .part strong { display: block; font-size: 1.3rem; font-weight: 800; line-height: 1.1; }
-        .part.variety { background: #2b5a38; } .part.origin { background: #a8222b; } .part.roast { background: #472717; }
-        .part.process { background: #e3a92b; color: #1e1a17; }
+        .phone { width: min(300px, 80%); transform: rotate(3deg); }
 
         section { padding: 4rem 0; }
         .section-title { text-align: center; margin-bottom: 2.5rem; }
@@ -117,6 +102,33 @@ CSS = """
         .feature .icon svg { width: 26px; height: 26px; }
         .feature h3 { font-size: 1.15rem; margin-bottom: 0.4rem; }
         .feature p { margin: 0; color: var(--muted); font-size: 0.97rem; }
+
+        .screens { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+        .screens figure { margin: 0; width: min(230px, 100%); text-align: center; }
+        /* Phone frame around screenshots: bezel, punch-hole camera and side keys (as on the Passes Reader page) */
+        .device {
+            position: relative; display: block; padding: 3.5%;
+            border-radius: 13% / 7%;
+            background: linear-gradient(145deg, #3a3b45, #101014 45%, #24252c);
+            box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.14), inset 0 0 0 3px #08080a, var(--shadow);
+        }
+        .device img {
+            display: block; width: 100%; height: auto; border-radius: 9.5% / 5.2%;
+            /* status bar strip in the screenshot's own top colour, where the camera sits */
+            padding-top: 8%; background: var(--bar, #f7f7f5);
+        }
+        .device::after {
+            content: ""; position: absolute; top: 3.1%; left: 50%;
+            width: 4.2%; aspect-ratio: 1; transform: translateX(-50%);
+            border-radius: 50%; background: #0b0b0e; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.08);
+        }
+        .device::before {
+            content: ""; position: absolute; right: -1.2%; top: 20%;
+            width: 1.4%; height: 22%; border-radius: 0 3px 3px 0;
+            /* power key, gap, volume rocker */
+            background: linear-gradient(#2a2b32 0 30%, transparent 30% 42%, #2a2b32 42% 100%);
+        }
+        .screens figcaption { margin-top: 0.75rem; color: var(--muted); font-size: 0.95rem; font-weight: 700; }
 
         .flavours { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem; list-style: none; margin: 0; padding: 0; }
         .flavours li { padding: 0.6rem 1.2rem; border-radius: 999px; font-weight: 700; font-size: 1.1rem; }
@@ -153,6 +165,7 @@ CSS = """
         .legal { text-align: center; color: var(--muted); font-size: 0.75rem; margin: 0 0 2rem; padding: 0 1rem; }
 
         @media (max-width: 860px) {
+            .phone { transform: none; }
             .hero { padding-top: 1.5rem; }
             .hero .container { grid-template-columns: 1fr; text-align: center; }
             .hero p.lead { margin-left: auto; margin-right: auto; }
@@ -185,11 +198,11 @@ def page(lang, t, path, alt_path, alt_lang, alt_name, prefix):
                     <h3>{f["title"]}</h3>
                     <p>{f["text"]}</p>
                 </article>''' for f in t["features"])
-    catalog = "\n".join(
-        f'''                <div class="part {c["art"]}">
-                    <svg viewBox="0 0 171 110" aria-hidden="true">{ART[c["art"]]}</svg>
-                    <span><strong>{c["title"]}</strong>{c["text"]}</span>
-                </div>''' for c in t["catalog"])
+    screens = "\n".join(
+        f'''                <figure>
+                    <span class="device"><img src="{prefix}img/{s["img"]}.jpg" style="--bar: {BAR[s["img"]]}" alt="{esc(s["alt"])}" width="720" height="1501" loading="lazy"></span>
+                    <figcaption>{s["caption"]}</figcaption>
+                </figure>''' for s in t["screens"])
     flavours = "\n".join(
         f'''                <li style="background: {f["bg"]}; color: {f["ink"]}">{f["name"]}</li>''' for f in t["flavours"])
     steps = "\n".join(
@@ -207,6 +220,7 @@ def page(lang, t, path, alt_path, alt_lang, alt_name, prefix):
         "name": "Tazario", "alternateName": t["store_title"], "description": t["description"],
         "operatingSystem": "Android", "applicationCategory": "LifestyleApplication",
         "url": url, "image": f"{SITE}/tazario/img/icon-512.png",
+        "screenshot": [f"{SITE}/tazario/img/{s['img']}.jpg" for s in t["screens"]],
         "inLanguage": ["en", "es"],
         "author": {"@type": "Person", "name": "Jesús Manzano", "url": f"{SITE}/"},
         "privacyPolicy": PRIVACY,
@@ -274,9 +288,7 @@ def page(lang, t, path, alt_path, alt_lang, alt_name, prefix):
                 </div>
             </div>
             <div class="hero-art">
-                <div class="catalog">
-{catalog}
-                </div>
+                <span class="device phone"><img src="{prefix}img/discover.jpg" style="--bar: {BAR["discover"]}" alt="{esc(t["screens"][0]["alt"])}" width="720" height="1501"></span>
             </div>
         </div>
     </section>
@@ -289,6 +301,18 @@ def page(lang, t, path, alt_path, alt_lang, alt_name, prefix):
             </div>
             <div class="features">
 {features}
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="section-title">
+                <h2>{t["screens_title"]}</h2>
+                <p>{t["screens_sub"]}</p>
+            </div>
+            <div class="screens">
+{screens}
             </div>
         </div>
     </section>
