@@ -42,10 +42,14 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--ink) 15%,transparent);m
 <ul>
 <li><strong>Tu diario.</strong> Los cafés que anotas: fecha y hora, origen, proceso, método, tueste y sabores, y también la puntuación, el precio y la nota si los rellenas. Se guarda en un archivo dentro del espacio privado de la app, en tu móvil.</li>
 </ul>
-<p>El catálogo viene dentro de la app, así que leerlo no necesita conexión, y el desarrollador no recibe tu diario ni sabe qué lees. No hay estadísticas de uso ni informes de errores.</p>
+<p>El catálogo viene dentro de la app, así que leerlo no necesita conexión, y el desarrollador no recibe tu diario ni sabe qué lees. El desarrollador tampoco recibe estadísticas de uso ni informes de errores.</p>
+
+<h2>Fotos de las bolsas de café</h2>
+<p>Al anotar un café puedes hacer o elegir una foto de su bolsa para rellenar parte de los datos. La foto se lee en tu móvil, no se envía a ningún sitio y Tazario no la guarda. En iPhone, la app te pide permiso para usar la cámara; en Android, la foto la hace la app de cámara del móvil.</p>
+<p>En Android, el texto lo lee ML Kit, de Google, dentro del móvil. ML Kit no envía a Google la foto ni el texto, pero sí <a href="https://developers.google.com/ml-kit/android-data-disclosure">datos técnicos sobre su propio uso</a>: modelo y versión del sistema del móvil, versión de la app, un identificador de la instalación, tiempos, tamaños y errores. Google los usa para diagnóstico y para mejorar ML Kit, y se transmiten cifrados.</p>
 
 <h2>Anuncios</h2>
-<p>Tazario muestra un anuncio de Google AdMob en la parte de abajo de la pantalla. Es lo único para lo que la app se conecta a internet. Para servir y medir anuncios, el SDK de Google Mobile Ads puede recoger y compartir con Google:</p>
+<p>Tazario muestra un anuncio de Google AdMob en la parte de abajo de la pantalla. Para servir y medir anuncios, el SDK de Google Mobile Ads puede recoger y compartir con Google:</p>
 <ul>
 <li>el identificador de publicidad del dispositivo y otros identificadores,</li>
 <li>la ubicación aproximada deducida de la dirección IP,</li>
@@ -68,7 +72,7 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--ink) 15%,transparent);m
 <h2>Lo que no hacemos</h2>
 <ul>
 <li>No hay registro ni cuentas de usuario.</li>
-<li>No vendemos datos personales. Solo se comparten con Google los que necesitan los anuncios, como se explica arriba.</li>
+<li>No vendemos datos personales. Solo se comparten con Google los que necesitan los anuncios y los datos técnicos de ML Kit, como se explica arriba.</li>
 </ul>
 
 <h2>Menores</h2>
@@ -94,10 +98,14 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--ink) 15%,transparent);m
 <ul>
 <li><strong>Your journal.</strong> The coffees you log: date and time, origin, process, method, roast and flavours, plus the rating, price and note if you fill them in. It is stored in one file in the app's private storage, on your phone.</li>
 </ul>
-<p>The catalog comes inside the app, so reading it needs no connection, and the developer never receives your journal or knows what you read. There are no usage statistics or crash reports.</p>
+<p>The catalog comes inside the app, so reading it needs no connection, and the developer never receives your journal or knows what you read. The developer receives no usage statistics or crash reports either.</p>
+
+<h2>Photos of coffee bags</h2>
+<p>When you log a coffee you can take or choose a photo of its bag to fill in some of the details. The photo is read on your phone, is not sent anywhere, and Tazario does not keep it. On iPhone the app asks for permission to use the camera; on Android the phone's own camera app takes the photo.</p>
+<p>On Android the text is read by Google's ML Kit, on the phone. ML Kit does not send Google the photo or its text, but it does send <a href="https://developers.google.com/ml-kit/android-data-disclosure">technical data about its own use</a>: the phone's model and system version, the app's version, an identifier of the installation, timings, sizes and errors. Google uses it for diagnostics and to improve ML Kit, and it is encrypted in transit.</p>
 
 <h2>Ads</h2>
-<p>Tazario shows a Google AdMob ad at the bottom of the screen. It is the only thing the app connects to the internet for. To serve and measure ads, the Google Mobile Ads SDK may collect and share with Google:</p>
+<p>Tazario shows a Google AdMob ad at the bottom of the screen. To serve and measure ads, the Google Mobile Ads SDK may collect and share with Google:</p>
 <ul>
 <li>the device's advertising ID and other identifiers,</li>
 <li>approximate location derived from the IP address,</li>
@@ -120,7 +128,7 @@ hr{border:0;border-top:1px solid color-mix(in srgb,var(--ink) 15%,transparent);m
 <h2>What we don't do</h2>
 <ul>
 <li>No sign-up or user accounts.</li>
-<li>No selling of personal data. Only what the ads need is shared with Google, as explained above.</li>
+<li>No selling of personal data. Only what the ads need and ML Kit's technical data are shared with Google, as explained above.</li>
 </ul>
 
 <h2>Children</h2>
