@@ -4,15 +4,16 @@ name: Fuel prices
 
 on:
   schedule:
-    # 07:17 and 13:17 UTC: an hour later in Spain in winter, two in summer.
-    - cron: "17 7,13 * * *"
+    # GitHub starts scheduled runs hours late or drops them, so this asks every hour of
+    # the Spanish day. Runs within 5 hours of the last update stop at the first step.
+    - cron: "43 4-18 * * *"
   workflow_dispatch:
   push:
+    branches: [master] # on other branches, the new prices would conflict with the next refresh
     paths: ["_tools/reposta-cities/**", ".github/workflows/fuel-prices.yml"]
 
 permissions:
   contents: write
-  pages: write
 
 concurrency:
   group: fuel-prices-${{ github.ref }}
@@ -24,20 +25,36 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       BRANCH: ${{ github.ref_name }}
-      DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
     steps:
+      - name: Stop if the prices are recent
+        id: due
+        run: |
+          due=true
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            last=$(gh api "repos/$GITHUB_REPOSITORY/commits?sha=$BRANCH&path=reposta/gasolineras&per_page=1" -q '.[0].commit.committer.date')
+            age=$(( $(date +%s) - $(date -d "$last" +%s) ))
+            echo "Last update: $last, $((age / 60)) minutes ago"
+            if [ "$age" -lt 18000 ]; then due=false; fi
+          fi
+          echo "due=$due" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
+        if: steps.due.outputs.due == 'true'
       - uses: actions/setup-python@v5
+        if: steps.due.outputs.due == 'true'
         with:
           python-version: "3.13"
       - run: pip install --require-hashes -r _tools/reposta-cities/requirements.txt
+        if: steps.due.outputs.due == 'true'
       - name: Download the official price file
+        if: steps.due.outputs.due == 'true'
         run: >
           curl -fsS --retry 4 --retry-delay 30 --retry-all-errors --max-time 120
           -o "$RUNNER_TEMP/prices.xls"
           https://geoportalgasolineras.es/geoportal/resources/files/preciosEESS_es.xls
       - run: python _tools/reposta-cities/build.py "$RUNNER_TEMP/prices.xls"
+        if: steps.due.outputs.due == 'true'
       - name: Publish
+        if: steps.due.outputs.due == 'true'
         run: |
           git add reposta/gasolineras
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
@@ -46,7 +63,3 @@ jobs:
           git commit -qm "Update fuel prices"
           git pull -q --rebase origin "$BRANCH"
           git push -q origin "HEAD:$BRANCH"
-          # A push made with this token may not start a Pages build by itself.
-          if [ "$BRANCH" = "$DEFAULT_BRANCH" ]; then
-            gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
-          fi
