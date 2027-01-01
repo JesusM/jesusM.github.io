@@ -1,0 +1,71 @@
+{
+  "title": "Cafeario · Coffee guide, recipes and journal",
+  "store_title": "Cafeario: coffee guide, recipes and journal",
+  "description": "Learn where your coffee comes from, make it step by step with a timer and keep a journal of every cup, with a recap of your month and your year. Coming soon to Android.",
+  "og_locale": "en_GB",
+  "og_title": "Cafeario · What's in your cup?",
+  "by": "by Jesús Manzano",
+  "eyebrow": "Coming soon · Android",
+  "h1": "What’s in <span>your cup?</span>",
+  "lead": "Cafeario explains the coffee you drink, <strong>from the plant to the roast</strong>, helps you make it and keeps a journal of every cup so you can see what you like best.",
+  "play_small": "Get it on",
+  "soon_small": "Coming soon to",
+  "see_more": "See what it does",
+  "features_title": "Learn it, make it, remember it",
+  "features_sub": "A guide, a recipe book and a journal, in English and Spanish.",
+  "features": [
+    {"icon": "search", "title": "A guide in short cards", "text": "Varieties, origins, processes, roasts and brewing methods: what a Geisha is, what washed means, how a V60 works. Search by origin, variety or flavour. Every card names its sources."},
+    {"icon": "map", "title": "Origins on a map", "text": "See where coffee grows and tap a country to read how its coffee tastes and how high it grows."},
+    {"icon": "cup", "title": "Coffee and drink recipes", "text": "From a V60 or a cold brew to a flat white or a Greek frappé, with the amounts worked out for your number of cups."},
+    {"icon": "timer", "title": "Step by step, with a timer", "text": "Follow the recipe one step at a time. When you finish, the coffee is ready to save in your journal."},
+    {"icon": "edit", "title": "Log every coffee", "text": "Origin, process, method, roast and what it tasted like. Add a rating, a price or a note if you want to."},
+    {"icon": "camera", "title": "A photo of the bag", "text": "Take a photo of your coffee’s bag and the app fills in what it can read. The photo is read on your phone and isn’t kept."},
+    {"icon": "chart", "title": "Month and year recaps", "text": "How many coffees you had, your top origins and the flavours that come up most. Share it if you like: what you spent is never included."},
+    {"icon": "moon", "title": "Light, dark and tablet", "text": "Pick a light or a dark look, or follow your phone’s. On a tablet, lists stay beside what you open."},
+    {"icon": "lock", "title": "Your journal stays with you", "text": "No sign-up and no accounts. The journal is stored on your phone, and the guide and the recipes work without a connection."}
+  ],
+  "screens_title": "A look inside",
+  "screens_sub": "Look it up, make it and log it.",
+  "screens": [
+    {"img": "discover", "caption": "Discover", "alt": "Cafeario’s Discover screen: a search box and the illustrated parts of the guide"},
+    {"img": "origins", "caption": "Origins on a map", "alt": "Map with the coffee-growing countries in red and their typical flavours"},
+    {"img": "recipes", "caption": "Recipes", "alt": "The coffee recipes, each with its drawing"},
+    {"img": "brew", "caption": "Step by step", "alt": "A step of the V60 recipe with its timer"},
+    {"img": "journal", "caption": "Your journal", "alt": "The journal: the days of the week and the coffees of each day"},
+    {"img": "recap", "caption": "Your month", "alt": "The recap of a month of coffees, with its top origins and flavours"}
+  ],
+  "tablet": {"caption": "On a tablet", "alt": "Cafeario on a tablet, with the list of origins beside the map"},
+  "dark": {"caption": "In the dark", "alt": "Cafeario’s Discover screen in the dark theme"},
+  "flavours_title": "What did it taste like?",
+  "flavours_sub": "Tag each coffee with its flavours and see what your month tastes like.",
+  "flavours": [
+    {"name": "Floral", "bg": "#e8c7da", "ink": "#1e1a17"},
+    {"name": "Citrus", "bg": "#f2d14e", "ink": "#1e1a17"},
+    {"name": "Fruity", "bg": "#a83a6b", "ink": "#ffffff"},
+    {"name": "Chocolate", "bg": "#5b3020", "ink": "#ffffff"},
+    {"name": "Caramel", "bg": "#d08a35", "ink": "#1e1a17"},
+    {"name": "Nutty", "bg": "#c9b48c", "ink": "#1e1a17"},
+    {"name": "Spicy", "bg": "#7a4b8c", "ink": "#ffffff"},
+    {"name": "Honey", "bg": "#e3a92b", "ink": "#1e1a17"}
+  ],
+  "steps_title": "How it works",
+  "steps": [
+    {"title": "Look it up", "text": "Find the origin or the variety on your bag of coffee and read its card."},
+    {"title": "Make it", "text": "Pick a recipe and follow its steps with the timer."},
+    {"title": "Log it", "text": "Note what it tasted like, and see what your month tastes like."}
+  ],
+  "faq_title": "Questions",
+  "faq": [
+    {"q": "When will it be out?", "a": "Cafeario is in testing now and will come to Google Play. Check back here for the link."},
+    {"q": "Do I need to know about coffee?", "a": "No. The cards start from the basics, and in the journal you can leave blank anything you don’t know."},
+    {"q": "Does it have ads?", "a": "Yes, one banner at the bottom of the screen. What you write in your journal is never used for ads."},
+    {"q": "What happens to my journal?", "a": "It’s stored on your phone and the app doesn’t send it anywhere. If your phone makes its own backups, the journal can be part of them. Read the <a href=\"/cafeario/privacy/#en\">privacy policy</a>."},
+    {"q": "What about iPhone?", "a": "The app is built for both, but testing has started on Android."}
+  ],
+  "banner_title": "Coming soon",
+  "banner_text": "Cafeario is in testing. It will be on Google Play.",
+  "portfolio": "Portfolio",
+  "privacy": "Privacy policy",
+  "languages": "Languages",
+  "legal": "Google Play is a trademark of Google LLC."
+}

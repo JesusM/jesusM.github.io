@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Builds the Tazario landing page: tazario/index.html (en) and tazario/es/index.html (es).
+"""Builds the Cafeario landing page: cafeario/index.html (en) and cafeario/es/index.html (es).
 
 Edit the texts in es.json / en.json and the layout below, then run:
-    python3 _tools/tazario-page/build.py
+    python3 _tools/cafeario-page/build.py
 When the app is public on Google Play, set PLAY_LIVE = True and rebuild.
 """
 import html, json, pathlib
@@ -11,10 +11,15 @@ PLAY_LIVE = False
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 HERE = pathlib.Path(__file__).resolve().parent
 SITE = "https://jesusm.github.io"
-PLAY = "https://play.google.com/store/apps/details?id=com.jesusm.tazario"
-PRIVACY = "https://jesusm.github.io/tazario/privacy/"
+PLAY = "https://play.google.com/store/apps/details?id=com.jesusm.cafeario"
+PRIVACY = "https://jesusm.github.io/cafeario/privacy/"
 
 ICONS = {
+    "map": "M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z",
+    "cup": "M20 3H4v10c0 2.21 1.79 4 4 4h6c2.21 0 4-1.79 4-4v-3h2c1.11 0 2-.89 2-2V5c0-1.11-.89-2-2-2zm0 5h-2V5h2v3zM2 21h18v-2H2v2z",
+    "timer": "M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61l1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42C16.07 4.74 14.12 4 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9 9-4.03 9-9c0-2.12-.74-4.07-1.97-5.61zM12 20c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z",
+    "camera": "M9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z",
+    "moon": "M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z",
     "search": "M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z",
     "edit": "M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a.996.996 0 0 0 0-1.41l-2.34-2.34a.996.996 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z",
     "calendar": "M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10z",
@@ -23,8 +28,10 @@ ICONS = {
     "lock": "M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z",
 }
 
-# The screenshots are cropped below the empty status bar. This colour fills that strip in the phone frame.
-BAR = {"discover": "#e6ebdf", "origins": "#a8222b", "journal": "#e6ebdf"}
+# The screenshots are drawn by the app's own screen tests, without a status bar. This colour fills that strip in the phone frame.
+BAR = {"origins": "#a8222b", "discover-dark": "#171a15"}
+GROUND = "#e6ebdf"
+
 PLAY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3.5v17a1 1 0 0 0 1.5.86l14.2-8.5a1 1 0 0 0 0-1.72L5.5 2.64A1 1 0 0 0 4 3.5z"/></svg>'
 
 CSS = """
@@ -103,7 +110,7 @@ CSS = """
         .feature h3 { font-size: 1.15rem; margin-bottom: 0.4rem; }
         .feature p { margin: 0; color: var(--muted); font-size: 0.97rem; }
 
-        .screens { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+        .screens { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; max-width: 760px; margin: 0 auto; }
         .screens figure { margin: 0; width: min(230px, 100%); text-align: center; }
         /* Phone frame around screenshots: bezel, punch-hole camera and side keys (as on the Passes Reader page) */
         .device {
@@ -129,6 +136,13 @@ CSS = """
             background: linear-gradient(#2a2b32 0 30%, transparent 30% 42%, #2a2b32 42% 100%);
         }
         .screens figcaption { margin-top: 0.75rem; color: var(--muted); font-size: 0.95rem; font-weight: 700; }
+
+        .looks { display: flex; justify-content: center; align-items: flex-end; gap: 2rem; flex-wrap: wrap; margin-top: 2.5rem; }
+        .looks figure { margin: 0; text-align: center; width: min(230px, 100%); }
+        .looks figure:first-child { width: min(720px, 100%); }
+        .looks figcaption { margin-top: 0.75rem; color: var(--muted); font-size: 0.95rem; font-weight: 700; }
+        .tablet { display: block; padding: 1.8%; border-radius: 22px; background: linear-gradient(145deg, #3a3b45, #101014 45%, #24252c); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.14), var(--shadow); }
+        .tablet img { display: block; width: 100%; height: auto; border-radius: 10px; }
 
         .flavours { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem; list-style: none; margin: 0; padding: 0; }
         .flavours li { padding: 0.6rem 1.2rem; border-radius: 999px; font-weight: 700; font-size: 1.1rem; }
@@ -200,7 +214,7 @@ def page(lang, t, path, alt_path, alt_lang, alt_name, prefix):
                 </article>''' for f in t["features"])
     screens = "\n".join(
         f'''                <figure>
-                    <span class="device"><img src="{prefix}img/{s["img"]}.jpg" style="--bar: {BAR[s["img"]]}" alt="{esc(s["alt"])}" width="720" height="1501" loading="lazy"></span>
+                    <span class="device"><img src="{prefix}img/{lang}/{s["img"]}.jpg" style="--bar: {BAR.get(s["img"], GROUND)}" alt="{esc(s["alt"])}" width="720" height="1501" loading="lazy"></span>
                     <figcaption>{s["caption"]}</figcaption>
                 </figure>''' for s in t["screens"])
     flavours = "\n".join(
@@ -217,21 +231,21 @@ def page(lang, t, path, alt_path, alt_lang, alt_name, prefix):
                 </details>''' for q in t["faq"])
     ld = {
         "@context": "https://schema.org", "@type": "MobileApplication",
-        "name": "Tazario", "alternateName": t["store_title"], "description": t["description"],
+        "name": "Cafeario", "alternateName": t["store_title"], "description": t["description"],
         "operatingSystem": "Android", "applicationCategory": "LifestyleApplication",
-        "url": url, "image": f"{SITE}/tazario/img/icon-512.png",
-        "screenshot": [f"{SITE}/tazario/img/{s['img']}.jpg" for s in t["screens"]],
+        "url": url, "image": f"{SITE}/cafeario/img/icon-512.png",
+        "screenshot": [f"{SITE}/cafeario/img/{lang}/{s['img']}.jpg" for s in t["screens"]],
         "inLanguage": ["en", "es"],
         "author": {"@type": "Person", "name": "Jesús Manzano", "url": f"{SITE}/"},
         "privacyPolicy": PRIVACY,
     }
     if PLAY_LIVE:
         ld["installUrl"] = PLAY
-    play_meta = '\n    <meta name="google-play-app" content="app-id=com.jesusm.tazario">' if PLAY_LIVE else ""
+    play_meta = '\n    <meta name="google-play-app" content="app-id=com.jesusm.cafeario">' if PLAY_LIVE else ""
     footer_play = (f'\n            <a href="{esc(PLAY)}&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dlanding%26utm_campaign%3Dfooter" target="_blank" rel="noopener noreferrer">Google Play</a>'
                    if PLAY_LIVE else "")
     return f'''<!DOCTYPE html>
-<!-- Generated by _tools/tazario-page/build.py: edit the JSON there and rebuild. -->
+<!-- Generated by _tools/cafeario-page/build.py: edit the JSON there and rebuild. -->
 <html lang="{lang}">
 <head>
     <meta charset="UTF-8">
@@ -241,12 +255,12 @@ def page(lang, t, path, alt_path, alt_lang, alt_name, prefix):
     <link rel="canonical" href="{url}">
     <meta name="theme-color" content="#a8222b">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Tazario">
+    <meta property="og:site_name" content="Cafeario">
     <meta property="og:locale" content="{t["og_locale"]}">
     <meta property="og:url" content="{url}">
     <meta property="og:title" content="{esc(t["og_title"])}">
     <meta property="og:description" content="{esc(t["description"])}">
-    <meta property="og:image" content="{SITE}/tazario/img/share.jpg">
+    <meta property="og:image" content="{SITE}/cafeario/img/share.jpg">
     <meta property="og:image:width" content="1024">
     <meta property="og:image:height" content="500">
     <meta property="og:image:alt" content="{esc(t["store_title"])}">
@@ -254,9 +268,9 @@ def page(lang, t, path, alt_path, alt_lang, alt_name, prefix):
     <script type="application/ld+json">
 {json.dumps(ld, ensure_ascii=False, indent=4)}
     </script>
-    <link rel="alternate" hreflang="en" href="{SITE}/tazario/">
-    <link rel="alternate" hreflang="es" href="{SITE}/tazario/es/">
-    <link rel="alternate" hreflang="x-default" href="{SITE}/tazario/">
+    <link rel="alternate" hreflang="en" href="{SITE}/cafeario/">
+    <link rel="alternate" hreflang="es" href="{SITE}/cafeario/es/">
+    <link rel="alternate" hreflang="x-default" href="{SITE}/cafeario/">
     <link rel="icon" type="image/png" href="{prefix}img/icon.png">
     <link rel="apple-touch-icon" href="{prefix}img/icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -269,7 +283,7 @@ def page(lang, t, path, alt_path, alt_lang, alt_name, prefix):
     <div class="container">
         <a class="brand" href="./">
             <span class="app-icon"><img src="{prefix}img/icon.png" alt=""></span>
-            Tazario
+            Cafeario
         </a>
         <nav><a href="/">{t["by"]}</a></nav>
     </div>
@@ -288,7 +302,7 @@ def page(lang, t, path, alt_path, alt_lang, alt_name, prefix):
                 </div>
             </div>
             <div class="hero-art">
-                <span class="device phone"><img src="{prefix}img/discover.jpg" style="--bar: {BAR["discover"]}" alt="{esc(t["screens"][0]["alt"])}" width="720" height="1501"></span>
+                <span class="device phone"><img src="{prefix}img/{lang}/discover.jpg" style="--bar: {GROUND}" alt="{esc(t["screens"][0]["alt"])}" width="720" height="1501"></span>
             </div>
         </div>
     </section>
@@ -313,6 +327,16 @@ def page(lang, t, path, alt_path, alt_lang, alt_name, prefix):
             </div>
             <div class="screens">
 {screens}
+            </div>
+            <div class="looks">
+                <figure>
+                    <span class="tablet"><img src="{prefix}img/{lang}/tablet.jpg" alt="{esc(t["tablet"]["alt"])}" width="1280" height="800" loading="lazy"></span>
+                    <figcaption>{t["tablet"]["caption"]}</figcaption>
+                </figure>
+                <figure>
+                    <span class="device"><img src="{prefix}img/{lang}/discover-dark.jpg" style="--bar: {BAR["discover-dark"]}" alt="{esc(t["dark"]["alt"])}" width="720" height="1501" loading="lazy"></span>
+                    <figcaption>{t["dark"]["caption"]}</figcaption>
+                </figure>
             </div>
         </div>
     </section>
@@ -368,8 +392,8 @@ def page(lang, t, path, alt_path, alt_lang, alt_name, prefix):
     </div>
 </footer>
 <nav class="languages" aria-label="{t["languages"]}">
-    <a href="/tazario/" hreflang="en" lang="en"{' aria-current="page"' if lang == "en" else ""}>English</a>
-    <a href="/tazario/es/" hreflang="es" lang="es"{' aria-current="page"' if lang == "es" else ""}>Español</a>
+    <a href="/cafeario/" hreflang="en" lang="en"{' aria-current="page"' if lang == "en" else ""}>English</a>
+    <a href="/cafeario/es/" hreflang="es" lang="es"{' aria-current="page"' if lang == "es" else ""}>Español</a>
 </nav>
 <p class="legal">{t["legal"]}</p>
 </body>
@@ -377,9 +401,9 @@ def page(lang, t, path, alt_path, alt_lang, alt_name, prefix):
 '''
 
 def main():
-    for lang, out, prefix in (("en", "tazario/index.html", ""), ("es", "tazario/es/index.html", "../")):
+    for lang, out, prefix in (("en", "cafeario/index.html", ""), ("es", "cafeario/es/index.html", "../")):
         t = json.loads((HERE / f"{lang}.json").read_text(encoding="utf-8"))
-        path = "/tazario/" if lang == "en" else "/tazario/es/"
+        path = "/cafeario/" if lang == "en" else "/cafeario/es/"
         target = ROOT / out
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(page(lang, t, path, None, None, None, prefix), encoding="utf-8")
