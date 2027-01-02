@@ -29,7 +29,7 @@ ICONS = {
 }
 
 # The screenshots are drawn by the app's own screen tests, without a status bar. This colour fills that strip in the phone frame.
-BAR = {"origins": "#a8222b", "discover-dark": "#171a15"}
+BAR = {"origins": "#a8222b", "brew": "#edcfa3", "discover-dark": "#151914"}
 GROUND = "#e6ebdf"
 
 PLAY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3.5v17a1 1 0 0 0 1.5.86l14.2-8.5a1 1 0 0 0 0-1.72L5.5 2.64A1 1 0 0 0 4 3.5z"/></svg>'
