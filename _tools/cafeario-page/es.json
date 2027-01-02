@@ -1,0 +1,71 @@
+{
+  "title": "Cafeario · Guía, recetas y diario de café",
+  "store_title": "Cafeario: guía, recetas y diario de café",
+  "description": "Descubre de dónde viene tu café, prepáralo paso a paso con temporizador y lleva un diario de cada taza, con un resumen de tu mes y de tu año. Muy pronto en Android.",
+  "og_locale": "es_ES",
+  "og_title": "Cafeario · ¿Qué hay en tu taza?",
+  "by": "por Jesús Manzano",
+  "eyebrow": "Muy pronto · Android",
+  "h1": "¿Qué hay en <span>tu taza?</span>",
+  "lead": "Cafeario te explica el café que tomas, <strong>de la planta al tueste</strong>, te ayuda a prepararlo y guarda un diario de cada taza para que veas cuáles te gustan más.",
+  "play_small": "Disponible en",
+  "soon_small": "Muy pronto en",
+  "see_more": "Mira lo que hace",
+  "features_title": "Apréndelo, prepáralo y recuérdalo",
+  "features_sub": "Una guía, un recetario y un diario, en español y en inglés.",
+  "features": [
+    {"icon": "search", "title": "Una guía en fichas cortas", "text": "Variedades, orígenes, procesos, tuestes y métodos: qué es un Geisha, qué significa lavado, cómo funciona una V60. Busca por origen, variedad o sabor. Cada ficha dice sus fuentes."},
+    {"icon": "map", "title": "Orígenes en el mapa", "text": "Mira dónde crece el café y toca un país para leer a qué sabe y a qué altura se cultiva."},
+    {"icon": "cup", "title": "Recetas de cafés y bebidas", "text": "De una V60 o un cold brew a un flat white o un frappé griego, con las cantidades calculadas para tus tazas."},
+    {"icon": "timer", "title": "Paso a paso, con temporizador", "text": "Sigue la receta de paso en paso. Al terminar, el café queda listo para guardarlo en tu diario."},
+    {"icon": "edit", "title": "Anota cada café", "text": "Origen, proceso, método, tueste y a qué sabía. Si quieres, añade una puntuación, el precio o una nota."},
+    {"icon": "camera", "title": "Una foto de la bolsa", "text": "Haz una foto a la bolsa de tu café y la app rellena lo que consigue leer. La foto se lee en tu móvil y no se guarda."},
+    {"icon": "chart", "title": "Resumen del mes y del año", "text": "Cuántos cafés has tomado, tus orígenes favoritos y los sabores que más se repiten. Compártelo si quieres: lo que has gastado nunca se incluye."},
+    {"icon": "moon", "title": "Claro, oscuro y en tablet", "text": "Elige un aspecto claro u oscuro, o el de tu móvil. En una tablet, las listas se quedan al lado de lo que abres."},
+    {"icon": "lock", "title": "Tu diario se queda contigo", "text": "Sin registro ni cuentas. El diario se guarda en tu móvil, y la guía y las recetas funcionan sin conexión."}
+  ],
+  "screens_title": "Así es por dentro",
+  "screens_sub": "Búscalo, prepáralo y anótalo.",
+  "screens": [
+    {"img": "discover", "caption": "Descubrir", "alt": "Pantalla Descubrir de Cafeario: un buscador y las partes ilustradas de la guía"},
+    {"img": "origins", "caption": "Orígenes en el mapa", "alt": "Mapa con los países cafeteros en rojo y sus sabores típicos"},
+    {"img": "recipes", "caption": "Recetas", "alt": "Las recetas de café, cada una con su dibujo"},
+    {"img": "brew", "caption": "Paso a paso", "alt": "Un paso de la receta de V60 con su temporizador"},
+    {"img": "journal", "caption": "Tu diario", "alt": "El diario: los días de la semana y los cafés de cada día"},
+    {"img": "recap", "caption": "Tu mes", "alt": "El resumen de un mes de cafés, con sus orígenes y sabores más repetidos"}
+  ],
+  "tablet": {"caption": "En una tablet", "alt": "Cafeario en una tablet, con la lista de orígenes al lado del mapa"},
+  "dark": {"caption": "En oscuro", "alt": "Pantalla Descubrir de Cafeario con el tema oscuro"},
+  "flavours_title": "¿A qué sabía?",
+  "flavours_sub": "Marca los sabores de cada café y descubre a qué sabe tu mes.",
+  "flavours": [
+    {"name": "Floral", "bg": "#e8c7da", "ink": "#1e1a17"},
+    {"name": "Cítrico", "bg": "#f2d14e", "ink": "#1e1a17"},
+    {"name": "Afrutado", "bg": "#a83a6b", "ink": "#ffffff"},
+    {"name": "Chocolate", "bg": "#5b3020", "ink": "#ffffff"},
+    {"name": "Caramelo", "bg": "#d08a35", "ink": "#1e1a17"},
+    {"name": "Frutos secos", "bg": "#c9b48c", "ink": "#1e1a17"},
+    {"name": "Especiado", "bg": "#7a4b8c", "ink": "#ffffff"},
+    {"name": "Miel", "bg": "#e3a92b", "ink": "#1e1a17"}
+  ],
+  "steps_title": "Cómo funciona",
+  "steps": [
+    {"title": "Búscalo", "text": "Encuentra el origen o la variedad de tu bolsa de café y lee su ficha."},
+    {"title": "Prepáralo", "text": "Elige una receta y sigue sus pasos con el temporizador."},
+    {"title": "Anótalo", "text": "Apunta a qué sabía y descubre a qué sabe tu mes."}
+  ],
+  "faq_title": "Preguntas",
+  "faq": [
+    {"q": "¿Cuándo sale?", "a": "Cafeario está ahora en pruebas y llegará a Google Play. El enlace aparecerá en esta página."},
+    {"q": "¿Hace falta saber de café?", "a": "No. Las fichas empiezan por lo básico, y en el diario puedes dejar en blanco lo que no sepas."},
+    {"q": "¿Tiene anuncios?", "a": "Sí, uno en la parte de abajo de la pantalla. Lo que escribes en tu diario nunca se usa para los anuncios."},
+    {"q": "¿Qué pasa con mi diario?", "a": "Se guarda en tu móvil y la app no lo envía a ningún sitio. Si tu móvil hace sus propias copias de seguridad, el diario puede ir en ellas. Lee la <a href=\"/cafeario/privacy/\">política de privacidad</a>."},
+    {"q": "¿Y en iPhone?", "a": "La app está hecha para los dos, pero las pruebas han empezado en Android."}
+  ],
+  "banner_title": "Muy pronto",
+  "banner_text": "Cafeario está en pruebas. Llegará a Google Play.",
+  "portfolio": "Portfolio",
+  "privacy": "Política de privacidad",
+  "languages": "Idiomas",
+  "legal": "Google Play es una marca de Google LLC."
+}
