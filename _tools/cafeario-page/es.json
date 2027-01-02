@@ -1,11 +1,11 @@
 {
   "title": "Cafeario · Guía, recetas y diario de café",
   "store_title": "Cafeario: guía, recetas y diario de café",
-  "description": "Descubre de dónde viene tu café, prepáralo paso a paso con temporizador y lleva un diario de cada taza, con un resumen de tu mes y de tu año. Muy pronto en Android.",
+  "description": "Descubre de dónde viene tu café, prepáralo paso a paso con temporizador y lleva un diario de cada taza, con un resumen de tu mes y de tu año. Gratis en Android.",
   "og_locale": "es_ES",
   "og_title": "Cafeario · ¿Qué hay en tu taza?",
   "by": "por Jesús Manzano",
-  "eyebrow": "Muy pronto · Android",
+  "eyebrow": "Gratis · Android",
   "h1": "¿Qué hay en <span>tu taza?</span>",
   "lead": "Cafeario te explica el café que tomas, <strong>de la planta al tueste</strong>, te ayuda a prepararlo y guarda un diario de cada taza para que veas cuáles te gustan más.",
   "play_small": "Disponible en",
@@ -56,14 +56,14 @@
   ],
   "faq_title": "Preguntas",
   "faq": [
-    {"q": "¿Cuándo sale?", "a": "Cafeario está ahora en pruebas y llegará a Google Play. El enlace aparecerá en esta página."},
+    {"q": "¿Dónde la consigo?", "a": "En Google Play, gratis, para móviles y tabletas con Android 7.1 o posterior."},
     {"q": "¿Hace falta saber de café?", "a": "No. Las fichas empiezan por lo básico, y en el diario puedes dejar en blanco lo que no sepas."},
     {"q": "¿Tiene anuncios?", "a": "Sí, uno en la parte de abajo de la pantalla. Lo que escribes en tu diario nunca se usa para los anuncios."},
     {"q": "¿Qué pasa con mi diario?", "a": "Se guarda en tu móvil y la app no lo envía a ningún sitio. Si tu móvil hace sus propias copias de seguridad, el diario puede ir en ellas. Lee la <a href=\"/cafeario/privacy/\">política de privacidad</a>."},
-    {"q": "¿Y en iPhone?", "a": "La app está hecha para los dos, pero las pruebas han empezado en Android."}
+    {"q": "¿Y en iPhone?", "a": "De momento, Cafeario solo está en Android."}
   ],
-  "banner_title": "Muy pronto",
-  "banner_text": "Cafeario está en pruebas. Llegará a Google Play.",
+  "banner_title": "Consigue Cafeario",
+  "banner_text": "Gratis en Google Play, en español e inglés.",
   "portfolio": "Portfolio",
   "privacy": "Política de privacidad",
   "languages": "Idiomas",

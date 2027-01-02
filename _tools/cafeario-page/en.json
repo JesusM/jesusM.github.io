@@ -1,11 +1,11 @@
 {
   "title": "Cafeario · Coffee guide, recipes and journal",
   "store_title": "Cafeario: coffee guide, recipes and journal",
-  "description": "Learn where your coffee comes from, make it step by step with a timer and keep a journal of every cup, with a recap of your month and your year. Coming soon to Android.",
+  "description": "Learn where your coffee comes from, make it step by step with a timer and keep a journal of every cup, with a recap of your month and your year. Free on Android.",
   "og_locale": "en_GB",
   "og_title": "Cafeario · What's in your cup?",
   "by": "by Jesús Manzano",
-  "eyebrow": "Coming soon · Android",
+  "eyebrow": "Free · Android",
   "h1": "What’s in <span>your cup?</span>",
   "lead": "Cafeario explains the coffee you drink, <strong>from the plant to the roast</strong>, helps you make it and keeps a journal of every cup so you can see what you like best.",
   "play_small": "Get it on",
@@ -56,14 +56,14 @@
   ],
   "faq_title": "Questions",
   "faq": [
-    {"q": "When will it be out?", "a": "Cafeario is in testing now and will come to Google Play. Check back here for the link."},
+    {"q": "Where can I get it?", "a": "On Google Play, free, for phones and tablets with Android 7.1 or later."},
     {"q": "Do I need to know about coffee?", "a": "No. The cards start from the basics, and in the journal you can leave blank anything you don’t know."},
     {"q": "Does it have ads?", "a": "Yes, one banner at the bottom of the screen. What you write in your journal is never used for ads."},
     {"q": "What happens to my journal?", "a": "It’s stored on your phone and the app doesn’t send it anywhere. If your phone makes its own backups, the journal can be part of them. Read the <a href=\"/cafeario/privacy/#en\">privacy policy</a>."},
-    {"q": "What about iPhone?", "a": "The app is built for both, but testing has started on Android."}
+    {"q": "What about iPhone?", "a": "Cafeario is only on Android for now."}
   ],
-  "banner_title": "Coming soon",
-  "banner_text": "Cafeario is in testing. It will be on Google Play.",
+  "banner_title": "Get Cafeario",
+  "banner_text": "Free on Google Play, in English and Spanish.",
   "portfolio": "Portfolio",
   "privacy": "Privacy policy",
   "languages": "Languages",
